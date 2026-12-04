@@ -1,434 +1,125 @@
 <div align="center">
 
-<img src="assets/img/capa.png" alt="Capa da documentação do Sistema Acadêmico Cajuí" width="100%">
+<img src="assets/img/banner.png" alt="Cajuí — Documentação Técnica" width="100%">
 
 <br/>
 
-# 🌿 Cajuí — Documentação Técnica e Funcional
+# Cajuí — Documentação Técnica
 
-### Sistema Acadêmico do Instituto Federal do Norte de Minas Gerais (IFNMG)
+**Sistema Acadêmico do Instituto Federal do Norte de Minas Gerais (IFNMG)**
 
-[![IFNMG](https://img.shields.io/badge/IFNMG-Instituto%20Federal-0b2e1f?style=for-the-badge)](https://www.ifnmg.edu.br/)
-[![Curso](https://img.shields.io/badge/Curso-Sistemas%20de%20Informa%C3%A7%C3%A3o-1f6f43?style=for-the-badge)](https://www.ifnmg.edu.br/)
-[![Disciplina](https://img.shields.io/badge/Disciplina-Engenharia%20de%20Software-2b8a5a?style=for-the-badge)](#)
-[![Campus](https://img.shields.io/badge/Campus-Janu%C3%A1ria-ffb22c?style=for-the-badge)](#)
-
-[![Documentação](https://img.shields.io/badge/Documenta%C3%A7%C3%A3o-Markdown-4c9a2a?style=flat-square)](#)
-[![Diagramas](https://img.shields.io/badge/Diagramas-Mermaid-ff6b6b?style=flat-square)](https://mermaid.js.org/)
-[![Licença](https://img.shields.io/badge/Licen%C3%A7a-CC%20BY--SA%204.0-lightgrey?style=flat-square)](LICENSE)
-[![Status](https://img.shields.io/badge/Status-Conclu%C3%ADdo-brightgreen?style=flat-square)](#)
+[![Versão](https://img.shields.io/badge/vers%C3%A3o-1.0.0-1f6f43?style=flat-square)](#controle-do-documento)
+[![Status](https://img.shields.io/badge/status-est%C3%A1vel-brightgreen?style=flat-square)](#controle-do-documento)
+[![Licença](https://img.shields.io/badge/licen%C3%A7a-CC%20BY--SA%204.0-lightgrey?style=flat-square)](LICENSE)
+[![Stack](https://img.shields.io/badge/stack-Yii2%20%C2%B7%20PHP%208.2%20%C2%B7%20PostgreSQL-4c9a2a?style=flat-square)](#23-stack-tecnol%C3%B3gica)
+[![Diagramas](https://img.shields.io/badge/diagramas-Mermaid-ff6b6b?style=flat-square)](https://mermaid.js.org/)
 
 </div>
 
----
-
-> **Aviso de autoria e escopo.** Este documento foi produzido pela equipe listada em [Integrantes da equipe](#-integrantes-da-equipe) como trabalho da disciplina de **Engenharia de Software**. Ele **não é** uma documentação oficial do IFNMG nem foi escrito pela equipe de TI responsável pelo Cajuí. O **Sistema Acadêmico Cajuí** é desenvolvido e mantido pela **Diretoria de Gestão de Tecnologia da Informação (DGTI)** do IFNMG. Todas as informações aqui reunidas vêm de **evidências públicas**, do **Regulamento oficial CONSUP nº 211/2021**, de **notícias institucionais** e da **inspeção de projetos públicos de integração**. As limitações estão declaradas na seção [Metodologia, evidências e limitações](#-metodologia-evidências-e-limitações).
-
----
-
-## 👥 Integrantes da equipe
-
-<div align="center">
-
-| # | Integrante |
-|:-:|:-----------|
-| 1 | **Camilly Vitória** |
-| 2 | **Eleissa Oliveira** |
-| 3 | **Guilherme Guedes** |
-| 4 | **Lucas Rafael** |
-| 5 | **João Eduardo** |
-
-**Curso:** Sistemas de Informação · **Campus:** Januária · **Período:** 4º período
-**Disciplina:** Engenharia de Software · **Professor:** João Pedro Santos Rodrigues
-
-</div>
-
-> A autoria intelectual **deste trabalho** pertence aos integrantes acima. A autoria **do sistema documentado** pertence à equipe de TI do IFNMG. Esta distinção é importante: documentar não é reivindicar a propriedade do software.
+> [!NOTE]
+> **Documentação independente.** Este material descreve o Cajuí com base em evidências públicas, no Regulamento oficial (Resolução CONSUP nº 211/2021) e na inspeção de projetos de integração abertos. **Não é uma documentação oficial do IFNMG** e não substitui o regulamento nem os manuais institucionais. O sistema é desenvolvido e mantido pela Diretoria de Gestão de Tecnologia da Informação (DGTI) do IFNMG.
 
 ---
 
-## 📑 Sumário
+## Controle do documento
 
-- [1. Contexto: o IFNMG e o Cajuí](#1-contexto-o-ifnmg-e-o-cajuí)
-- [2. O problema: um sistema crítico sem documentação pública](#2-o-problema-um-sistema-crítico-sem-documentação-pública)
-- [3. Visão geral do sistema](#3-visão-geral-do-sistema)
-- [4. Atores e perfis de acesso](#4-atores-e-perfis-de-acesso)
-- [5. Módulos e funcionalidades](#5-módulos-e-funcionalidades)
-- [6. Como o sistema deveria funcionar](#6-como-o-sistema-deveria-funcionar)
-- [7. Diagramas do sistema](#7-diagramas-do-sistema)
-- [8. Arquitetura e stack tecnológico](#8-arquitetura-e-stack-tecnológico)
-- [9. Banco de dados](#9-banco-de-dados)
-- [10. APIs e rotas](#10-apis-e-rotas)
-- [11. Segurança e LGPD](#11-segurança-e-lgpd)
-- [12. Metodologia, evidências e limitações](#12-metodologia-evidências-e-limitações)
-- [13. Como acessar e executar](#13-como-acessar-e-executar)
-- [14. Roadmap de melhorias](#14-roadmap-de-melhorias)
-- [15. Perguntas frequentes](#15-perguntas-frequentes)
-- [16. Referências](#16-referências)
-- [17. Licença e créditos](#17-licença-e-créditos)
-
----
-
-## 1. Contexto: o IFNMG e o Cajuí
-
-O **Instituto Federal do Norte de Minas Gerais (IFNMG)** é uma autarquia federal vinculada ao Ministério da Educação, com atuação em vários campi do norte de Minas Gerais. A instituição oferece cursos técnicos, de graduação e de pós-graduação, além de atividades de pesquisa, extensão e inovação.
-
-Para administrar a vida acadêmica — processos seletivos, matrícula, oferta de disciplinas, diários, notas, frequência, histórico, diplomas, estágios, atividades complementares e requerimentos — o IFNMG utiliza um **sistema acadêmico próprio** chamado **Cajuí**.
-
-<div align="center">
-
-| Item | Informação |
+| Campo | Valor |
 |---|---|
-| Nome | **Cajuí** |
-| Natureza | Sistema de gestão educacional / acadêmica |
-| Instituição | IFNMG |
-| Desenvolvimento | Equipe de TI do IFNMG (DGTI) |
-| Site oficial | <https://cajui.ifnmg.edu.br/> |
-| Público | Estudantes, docentes, técnicos, gestores e empresas parceiras |
-| Regulamento | Resolução CONSUP nº 211, de 28/12/2021 |
+| **Documento** | Documentação técnica e funcional do Sistema Acadêmico Cajuí |
+| **Versão** | `1.0.0` |
+| **Status** | Estável |
+| **Última atualização** | 2026-12-03 |
+| **Idioma** | Português (Brasil) |
+| **Público-alvo** | Desenvolvedores, integradores, administradores de TI, coordenações e equipes de auditoria |
+| **Licença** | [CC BY-SA 4.0](LICENSE) |
+| **Sistema documentado** | Cajuí — IFNMG |
+| **Código-fonte oficial** | Não público |
 
-</div>
+### Convenções
 
-O nome remete ao **caju**, fruto típico da região e símbolo de identidade do norte de Minas — uma escolha de marca que aproxima o sistema da cultura local.
+Ao longo do documento, as afirmações são classificadas conforme a origem da evidência:
 
-### 1.1 O que o Regulamento diz
-
-O **Regulamento do Sistema Acadêmico Cajuí do IFNMG** (Resolução CONSUP nº 211/2021) define a finalidade do sistema de forma objetiva. Segundo o documento, o Cajuí é o sistema oficial para:
-
-- **diários** de classe e registros de frequência;
-- **diplomas** e **certificados**;
-- **históricos** escolares;
-- **declarações** e **boletins**;
-- **relatórios** acadêmicos e institucionais.
-
-O regulamento também distribui **atribuições** entre setores e pessoas:
-
-| Ator institucional | Responsabilidade principal |
+| Marcador | Significado |
 |---|---|
-| **DGTI** | Desenvolvimento, manutenção, segurança e disponibilidade do sistema |
-| **PROEN** | Normatização do ensino e parâmetros acadêmicos |
-| **PROPPI** | Pesquisa, pós-graduação e inovação |
-| **CEAD** | Educação a distância |
-| **Coordenações de curso** | Validação acadêmica, estágios, atividades complementares |
-| **Registro acadêmico / Secretaria** | Matrícula, histórico, diplomas, declarações |
-| **Docentes** | Lançamento de notas, frequência e fechamento de diários |
-| **Discentes** | Matrícula, consulta, requerimentos e acompanhamento |
+| **[Confirmado]** | Observado diretamente no site oficial, em cabeçalhos HTTP, assets ou no regulamento |
+| **[Inferido]** | Derivado de projeto público de integração; pode divergir do sistema oficial |
+| **[Recomendado]** | Recomendação de engenharia, não comportamento observado |
 
-### 1.2 Prazos previstos no regulamento
+Termos técnicos são mantidos em inglês quando consagrados (ex.: *deploy*, *rollback*, *token*). Nomes de tabelas, colunas e rotas aparecem em `backticks`.
 
-O regulamento estabelece prazos operacionais que orientam o comportamento do sistema:
+---
 
-| Operação | Prazo |
+## Sumário
+
+1. [Visão geral](#1-visão-geral)
+2. [Arquitetura](#2-arquitetura)
+3. [Modelo de domínio](#3-modelo-de-domínio)
+4. [Módulos e funcionalidades](#4-módulos-e-funcionalidades)
+5. [Regras de negócio](#5-regras-de-negócio)
+6. [Fluxos operacionais](#6-fluxos-operacionais)
+7. [Referência de dados](#7-referência-de-dados)
+8. [Referência de API](#8-referência-de-api)
+9. [Segurança](#9-segurança)
+10. [Operação e implantação](#10-operação-e-implantação)
+11. [Verificação e limitações](#11-verificação-e-limitações)
+12. [Referências](#12-referências)
+13. [Autoria e licença](#13-autoria-e-licença)
+
+---
+
+## 1. Visão geral
+
+### 1.1 Propósito
+
+O **Cajuí** é o sistema de gestão acadêmica do IFNMG. Ele centraliza o ciclo de vida acadêmico — do ingresso à conclusão — e serve como fonte oficial para matrícula, oferta de disciplinas, diários, notas, frequência, histórico, diplomas, declarações, estágios e atividades complementares.
+
+O sistema atende múltiplos perfis (discentes, docentes, coordenações, registro acadêmico, pró-reitorias, empresas concedentes de estágio) e é utilizado como base para integrações institucionais e para o aplicativo **Cajuí Mobile**.
+
+### 1.2 Escopo
+
+| Dentro do escopo | Fora do escopo |
 |---|---|
-| Matrícula | até **7 dias antes** do início do período |
-| Abertura do período letivo | até **30 dias antes** do início |
-| Ajustes de matrícula | até **15 dias** após o início |
-| Reabertura de diário | em até **2 dias úteis** |
-| Registro de TCC/estágio | até **30 dias antes** da colação de grau |
+| Arquitetura, módulos e regras de negócio | Código-fonte oficial (não público) |
+| Modelo de dados inferido | Acesso autenticado ao banco de produção |
+| Rotas web e endpoints REST observados | Testes de penetração no ambiente oficial |
+| Segurança e LGPD em nível de inventário | Certificação de segurança |
+| Operação e recomendações de implantação | Procedimentos internos da DGTI |
 
-Esses prazos são relevantes porque explicam **por que** o sistema precisa de estados, bloqueios e trilhas de auditoria: o Cajuí não é apenas um repositório de dados, é um **sistema de workflow acadêmico** com janelas de tempo e responsabilidades bem definidas.
+### 1.3 Capacidades principais
 
----
+- Autenticação por senha e por **Gov.br**.
+- Gestão de pessoas, alunos, professores e unidades.
+- Estrutura acadêmica: cursos, currículos, disciplinas, pré-requisitos e ocorrências de curso.
+- Oferta por período letivo, com turmas, vagas e alocação de docentes.
+- Matrícula, ajustes, trancamento, reativação e transferência.
+- Diário de classe: aulas, conteúdos, presenças e notas.
+- Cálculo de média, frequência, recuperação e situação final.
+- Emissão de histórico, declarações, boletins, diplomas e relatórios.
+- Gestão de estágios (SGE): empresas, convênios, seguros, supervisores e validação.
+- Atividades complementares (SGAC): registro, anexos, validação e carga horária.
+- Requerimentos online com anexos e acompanhamento.
+- Controle de acesso baseado em papéis (RBAC).
 
-## 2. O problema: um sistema crítico sem documentação pública
+### 1.4 Stack resumida
 
-O Cajuí é um sistema **crítico** para o IFNMG: dele dependem matrículas, notas, históricos e diplomas de milhares de pessoas. Ainda assim, **não há documentação técnica pública** disponível:
-
-- o **código-fonte oficial não é aberto**;
-- não há **repositório público** com a arquitetura do sistema;
-- não há **manual técnico** para integração de terceiros;
-- a documentação disponível é **voltada ao usuário final** (vídeos e tutoriais), não a desenvolvedores.
-
-Isso cria problemas concretos:
-
-1. **Onboarding lento** de novos servidores e estagiários de TI.
-2. **Dependência de conhecimento tácito** de poucas pessoas.
-3. **Dificuldade de integração** com aplicativos, relatórios e sistemas externos.
-4. **Risco de segurança e LGPD** por falta de inventário de dados e fluxos.
-5. **Dificuldade de auditoria** e de evolução controlada.
-
-Este trabalho propõe uma **documentação de engenharia reversa responsável**: sem invadir, sem burlar autenticação e sem expor dados pessoais, mas reunindo o que é público e o que pode ser inferido com segurança a partir de projetos de integração e do regulamento oficial.
-
-> **Princípio orientador:** é melhor uma documentação honesta com limitações declaradas do que uma documentação bonita com fatos inventados.
-
----
-
-## 3. Visão geral do sistema
-
-O Cajuí é um **monólito modular web** com forte presença de regras acadêmicas. Em termos funcionais, ele conecta quatro grandes domínios:
-
-```mermaid
-flowchart LR
-    A["Ingresso<br/>processos seletivos"] --> B["Vida acadêmica<br/>matrícula, oferta, turmas"]
-    B --> C["Avaliação<br/>notas, frequência, recuperação"]
-    C --> D["Resultados<br/>histórico, diploma, declarações"]
-    D --> E["Pós-vida acadêmica<br/>estágio, atividades complementares, egresso"]
-```
-
-Em termos de alto nível, o sistema:
-
-- **autentica** alunos e servidores (senha própria ou **Gov.br**);
-- **organiza** cursos, currículos, disciplinas e períodos letivos;
-- **oferta** disciplinas por período, com vagas, turmas e professores;
-- **matricula** alunos em ofertas, controlando estados e tipos de matrícula;
-- **registra** notas, faltas e recuperações;
-- **calcula** médias, frequências e situação final;
-- **emite** históricos, declarações, boletins e relatórios;
-- **gerencia** estágios, convênios, seguros e atividades complementares;
-- **recebe** requerimentos online com anexos e acompanhamento;
-- **controla** acesso por papéis e permissões (RBAC).
-
-### 3.1 Telas públicas observadas
-
-As imagens abaixo são **capturas reais** das páginas públicas do Cajuí, obtidas sem
-autenticação, apenas para fins de documentação. Nenhum dado pessoal foi coletado.
-
-<div align="center">
-
-| Tela de login | Recuperação de senha | Alteração de senha |
-|:---:|:---:|:---:|
-| <img src="assets/img/login-cajui.png" alt="Tela de login do Cajuí" width="360"> | <img src="assets/img/recuperar-senha.png" alt="Tela de recuperação de senha" width="360"> | <img src="assets/img/alterar-senha.png" alt="Tela de alteração de senha" width="360"> |
-| `/cajui/login` | `/cajui/recuperar-senha` | `/cajui/alterar-senha` |
-
-</div>
-
-> As três telas confirmam o uso de **Bootstrap 4 + AdminLTE 3**, do token **CSRF** e do
-> fluxo de autenticação por formulário. O login também oferece a opção **Gov.br**.
-
----
-
-## 4. Atores e perfis de acesso
-
-Os perfis foram identificados a partir de notícias institucionais, do regulamento e das rotas observadas no módulo de estágios. A nomenclatura exata de cada papel no banco pode variar, mas o **conjunto de responsabilidades** é consistente.
-
-| Perfil | Principais permissões | Evidência |
+| Camada | Tecnologia | Evidência |
 |---|---|---|
-| **Aluno / Discente** | Consultar notas, faltas e histórico; matricular-se; solicitar declarações e requerimentos; registrar atividades complementares; acompanhar estágio | Site, notícias, regulamento, rotas de estágio |
-| **Professor / Docente** | Lançar notas e frequência; fechar/reabrir diário; acompanhar turmas; orientar estágios | Regulamento, entidades de diário |
-| **Coordenação de curso** | Gerenciar oferta e turmas; validar estágios e atividades; emitir relatórios do curso | Rotas `coordenador-curso`, `orientacao-estagios` |
-| **Secretaria / Registro acadêmico** | Matrícula, histórico, diplomas, declarações, validação de estágios | Regulamento, rotas `registro`, `validar-estagio` |
-| **Pró-reitoria / Gestão** | Indicadores, relatórios institucionais, parâmetros acadêmicos | Regulamento, rota `proreitoria` |
-| **Empresa / Concedente** | Cadastrar convênios, supervisor, responsável legal e assinar termos | Rotas `empresa`, `supervisor-empresa`, `responsavel-legal` |
-| **Administrador / DGTI** | Usuários, papéis, permissões, parâmetros e manutenção | RBAC observado em `admin.js` |
-
-### 4.1 Modelo de autorização
-
-O Cajuí usa **RBAC (Role-Based Access Control)**: o usuário recebe **papéis**, e cada papel possui **permissões** sobre **rotas/ações**. A interface administrativa observada permite:
-
-- listar papéis e permissões;
-- atribuir (`assign`) e revogar (`revoke`) papéis;
-- associar permissões a rotas;
-- restringir menus e botões conforme o perfil.
-
-```mermaid
-flowchart LR
-    U["Usuário"] -->|possui| R["Papel / Role"]
-    R -->|agrega| P["Permissão"]
-    P -->|controla| A["Ação / Rota"]
-    U -->|executa| A
-```
-
-> **Observação de segurança:** o RBAC precisa ser aplicado **no servidor**. Controles apenas em JavaScript (esconder botões) não são segurança; são usabilidade. A documentação recomenda validação de permissão em cada controller/ação.
+| Servidor web | Apache 2.4.41 (Ubuntu) | **[Confirmado]** cabeçalho `Server` |
+| Runtime | PHP 8.2.35 | **[Confirmado]** cabeçalho `X-Powered-By` |
+| Framework | Yii2 | **[Confirmado]** assets, CSRF, rotas |
+| Front-end | Bootstrap 4.6.2, AdminLTE 3.2.0, jQuery | **[Confirmado]** assets versionados |
+| Banco | PostgreSQL | **[Inferido]** projeto de integração |
+| API | REST/JSON | **[Inferido]** projeto de integração |
+| Autenticação de API | JWT | **[Inferido]** projeto de integração |
+| Login federado | Gov.br | **[Confirmado]** notícia oficial e rota |
 
 ---
 
-## 5. Módulos e funcionalidades
+## 2. Arquitetura
 
-### 5.1 Autenticação e recuperação de senha
+### 2.1 Contexto do sistema
 
-| Funcionalidade | Descrição | Evidência |
-|---|---|---|
-| Login com senha | Usuário e senha com proteção CSRF | `/cajui/login` |
-| Login Gov.br | Autenticação pelo login único do Governo Federal | Notícia oficial 2023 e `/cajui/login-govbr` |
-| Recuperação de senha | Envio de instruções para redefinição | `/cajui/recuperar-senha` |
-| Alteração de senha | Troca de senha autenticada | `/cajui/alterar-senha` |
-| Sessão | Cookie de sessão + token CSRF `_csrf` | Cabeçalhos observados |
-
-> **Fato histórico:** em 2019, o IFNMG comunicou que a senha de autenticação dos discentes passou a ser o **CPF**. Isso mostra que o sistema já teve políticas de senha fracas e que a evolução para Gov.br representa ganho de segurança. Hoje a recomendação é **não reutilizar CPF como senha**.
-
-### 5.2 Secretaria e registro acadêmico
-
-- Cadastro de pessoas, alunos e professores.
-- Gestão de cursos, currículos, disciplinas e pré-requisitos.
-- Matrícula, trancamento, reativação e transferência.
-- Emissão de histórico, declarações, boletins e diplomas.
-- Controle de prazos e pendências documentais.
-
-### 5.3 Processos seletivos e ingresso
-
-- Oferta de vagas por curso e modalidade.
-- Registro de candidatos e resultados.
-- Conversão de candidato aprovado em aluno matriculado.
-- Controle de vagas (inclusive vagas para calouros).
-
-### 5.4 Oferta, turmas e docência
-
-- Abertura de **período letivo** com parâmetros (nota mínima, frequência mínima, regra de recuperação).
-- Criação de **ofertas** de disciplinas por período.
-- Formação de **turmas** e subturmas.
-- Alocação de **professores** por oferta.
-- Diário de classe com aulas, presenças, notas e conteúdos.
-
-### 5.5 Avaliação e resultados
-
-- Lançamento de **avaliações** com pontuação máxima.
-- Registro de **notas** por avaliação e por matrícula.
-- Registro de **faltas** por aula/registro.
-- **Recuperação** com nota própria.
-- Cálculo de média, frequência e situação final.
-- Fechamento do diário e consolidação da matrícula.
-
-### 5.6 Gestão de estágios (SGE)
-
-Módulo com fluxo próprio, identificado por rotas e por uma suíte de testes pública. Envolve:
-
-- cadastro de **empresas**, **responsáveis legais** e **supervisores**;
-- **convênios** e **seguros**;
-- criação e validação de **estágios**;
-- **orientação** por professor;
-- **registro** de atividades e relatórios;
-- **assinaturas** da empresa e do registro;
-- validação final e lançamento no histórico.
-
-### 5.7 Atividades complementares (SGAC)
-
-- Catálogo de atividades por curso.
-- Registro de atividade realizada pelo aluno.
-- Anexo de certificados/comprovantes.
-- Validação automática ou manual.
-- Somatório de carga horária e verificação do mínimo exigido.
-
-### 5.8 Requerimentos online
-
-Notícia institucional de 2021 descreve a funcionalidade de **solicitações online**, com:
-
-- pedidos de **declarações** e **históricos**;
-- cadastro de **atividades complementares**;
-- **dilação de prazo**;
-- **anexos**;
-- **acompanhamento** do status.
-
-### 5.9 Notificações, relatórios e integrações
-
-- Notificações por e-mail e avisos no sistema.
-- Relatórios acadêmicos e institucionais.
-- Integração com **Gov.br**.
-- Aplicativo **Cajuí Mobile** (Android/iOS).
-- APIs REST para consumo por aplicativos e integrações.
-
----
-
-## 6. Como o sistema deveria funcionar
-
-Esta seção descreve o **comportamento esperado** do Cajuí, combinando o que foi observado com as regras do regulamento. O verbo "deveria" é intencional: onde não há evidência direta, trata-se de **requisito inferido**, não de fato confirmado.
-
-### 6.1 Jornada do aluno
-
-```mermaid
-flowchart TD
-    A["Acessa o Cajuí"] --> B{"Tem conta?"}
-    B -->|Não| C["Primeiro acesso / recuperação"]
-    B -->|Sim| D["Login com senha ou Gov.br"]
-    C --> D
-    D --> E["Painel do aluno"]
-    E --> F["Consulta oferta do período"]
-    F --> G["Realiza matrícula e ajustes"]
-    G --> H["Acompanha aulas, notas e faltas"]
-    H --> I{"Precisa de declaração ou requerimento?"}
-    I -->|Sim| J["Abre solicitação com anexos"]
-    I -->|Não| K["Segue no semestre"]
-    J --> L["Acompanha tramitação"]
-    K --> M["Consulta resultado final"]
-    L --> M
-    M --> N{"Concluiu o curso?"}
-    N -->|Sim| O["Solicita histórico e diploma"]
-    N -->|Não| F
-```
-
-### 6.2 Jornada do professor
-
-```mermaid
-flowchart TD
-    A["Login"] --> B["Seleciona oferta/turma"]
-    B --> C["Consulta alunos matriculados"]
-    C --> D["Registra aulas e conteúdos"]
-    D --> E["Lança notas e presenças"]
-    E --> F{"Período encerrado?"}
-    F -->|Não| D
-    F -->|Sim| G["Confere pendências"]
-    G --> H["Solicita fechamento do diário"]
-    H --> I{"Coordenação/registro valida?"}
-    I -->|Não| J["Corrige pendências"]
-    J --> H
-    I -->|Sim| K["Diário fechado e notas consolidadas"]
-```
-
-### 6.3 Jornada da secretaria/coordenação
-
-```mermaid
-flowchart TD
-    A["Login"] --> B["Configura período letivo"]
-    B --> C["Abre ofertas e turmas"]
-    C --> D["Aloca professores"]
-    D --> E["Acompanha matrículas"]
-    E --> F["Processa ajustes e trancamentos"]
-    F --> G["Valida diários e estágios"]
-    G --> H["Emite documentos e relatórios"]
-    H --> I["Fecha o período e consolida resultados"]
-```
-
-### 6.4 Regras de negócio
-
-As regras abaixo foram observadas em consultas e campos do projeto de integração `cajuiapp-back`, e são coerentes com o regulamento. Elas representam o **núcleo lógico** do sistema.
-
-| # | Regra | Onde aparece |
-|---|---|---|
-| RN01 | Só há matrícula ativa com `estado_matricula = 'MATRICULADO'` | consultas de matrícula |
-| RN02 | Só conta como docência o vínculo com `tipo_professor = 'PROFESSOR'` | `professor_oferta` |
-| RN03 | Oferta só recebe matrícula se `oferta.fechado = false` | `oferta` |
-| RN04 | Contrato só gera matrícula se `contrato.fechado = false` | `contrato` |
-| RN05 | Aprovação exige nota ≥ `nota_minima` **e** frequência ≥ `frequencia_minima` | `periodo_letivo` |
-| RN06 | Recuperação só é liberada se a nota atingir `nota_libera_recuperacao` | `periodo_letivo` |
-| RN07 | A nota final considera avaliações + recuperação, conforme regra do período | `avaliacao`, `nota_avaliacao`, `recuperacao` |
-| RN08 | Diário fechado não aceita novos lançamentos sem reabertura formal | `periodo_letivo.fechado`, `oferta.fechado` |
-| RN09 | Reabertura de diário ocorre em até 2 dias úteis | Regulamento |
-| RN10 | Matrícula ocorre até 7 dias antes do início; ajustes até 15 dias | Regulamento |
-| RN11 | Atividades complementares precisam atingir carga horária mínima | SGAC |
-| RN12 | Estágio só é válido com convênio, seguro, supervisor e validação | SGE |
-
-> **Fórmula de referência (inferida):**
-> `média = Σ(nota_avaliacao) / Σ(max_pontos) × 10` (ou escala definida no período)
-> `situação = APROVADO` se `média ≥ nota_minima` **e** `frequência ≥ frequencia_minima`; caso contrário, verifica-se recuperação e reprovação.
-
-### 6.5 Máquina de estados da matrícula
-
-```mermaid
-stateDiagram-v2
-    [*] --> PreMatricula: Inscrição / processo seletivo
-    PreMatricula --> Matriculado: Confirmação de matrícula
-    Matriculado --> Trancado: Trancamento
-    Trancado --> Matriculado: Reativação
-    Matriculado --> Aprovado: Média e frequência mínimas
-    Matriculado --> Recuperacao: Nota libera recuperação
-    Recuperacao --> Aprovado: Nota da recuperação suficiente
-    Recuperacao --> Reprovado: Nota insuficiente
-    Matriculado --> Reprovado: Frequência abaixo do mínimo
-    Matriculado --> Desistente: Abandono / não comparecimento
-    Matriculado --> Transferido: Transferência
-    Aprovado --> Concluido: Integralização do curso
-    Reprovado --> Matriculado: Nova oferta / dependência
-    Concluido --> [*]
-    Desistente --> [*]
-    Transferido --> [*]
-```
-
----
-
-## 7. Diagramas do sistema
-
-Os oito diagramas abaixo estão em **Mermaid** (renderizado nativamente pelo GitHub) e também exportados em PNG em [`assets/img/`](assets/img/) para uso nos slides. Os fontes ficam em [`assets/diagrams/`](assets/diagrams/).
-
-### 7.1 Arquitetura em camadas
+O Cajuí opera como um **monólito modular** publicado atrás do Apache, com clientes web e mobile, integração com o Gov.br e persistência em PostgreSQL.
 
 ```mermaid
 flowchart TB
@@ -458,7 +149,7 @@ flowchart TB
     subgraph Servicos["Serviços Institucionais"]
         Mail["Servidor de E-mail"]
         Gov["API Gov.br"]
-        SUAP["Sistemas externos<br/>(integrações)"]
+        External["Sistemas externos"]
     end
 
     Browser --> Apache
@@ -475,139 +166,112 @@ flowchart TB
     Jobs --> Mail
     Modulos --> Files
     Auth --> Gov
-    Rest --> SUAP
+    Rest --> External
 ```
 
-> 📎 Versão PNG: [`assets/img/arquitetura.png`](assets/img/arquitetura.png)
+> Versão estática: [`assets/img/arquitetura.png`](assets/img/arquitetura.png)
 
-### 7.2 Casos de uso por perfil
+### 2.2 Componentes
 
-```mermaid
-flowchart LR
-    Aluno(["Aluno"])
-    Professor(["Professor"])
-    Coordenacao(["Coordenação de Curso"])
-    Secretaria(["Secretaria / Registro"])
-    ProReitoria(["Pró-Reitoria / DGTI"])
-    Empresa(["Empresa / Supervisor"])
+| Componente | Responsabilidade | Tipo |
+|---|---|---|
+| **Apache** | Terminação HTTP/HTTPS, reescrita de URL, entrega de assets | Borda |
+| **Yii2** | Roteamento, controllers, views, widgets e validação | Aplicação |
+| **Autenticação** | Sessão, CSRF, RBAC e federação Gov.br | Aplicação |
+| **Módulos de negócio** | Matrícula, diário, estágio, SGAC, requerimentos | Aplicação |
+| **API REST** | Contrato JSON para apps e integrações | Interface |
+| **PostgreSQL** | Persistência transacional (`basico`, `graduacao`) | Dados |
+| **Armazenamento de arquivos** | Anexos de requerimentos, estágios e comprovantes | Dados |
+| **Serviço de e-mail** | Notificações e recuperação de senha | Serviço |
 
-    subgraph UC["Casos de uso do Cajuí"]
-        U1["Autenticar (senha ou Gov.br)"]
-        U2["Consultar notas, faltas e histórico"]
-        U3["Realizar matrícula e ajustes"]
-        U4["Solicitar declarações e requerimentos"]
-        U5["Registrar atividades complementares"]
-        U6["Lançar notas e frequência"]
-        U7["Fechar e reabrir diário"]
-        U8["Gerenciar oferta e turmas"]
-        U9["Validar estágio e convênios"]
-        U10["Gerenciar usuários, perfis e permissões"]
-        U11["Emitir relatórios e indicadores"]
-    end
+### 2.3 Stack tecnológica
 
-    Aluno --> U1
-    Aluno --> U2
-    Aluno --> U3
-    Aluno --> U4
-    Aluno --> U5
-    Professor --> U1
-    Professor --> U6
-    Professor --> U7
-    Coordenacao --> U8
-    Coordenacao --> U9
-    Coordenacao --> U11
-    Secretaria --> U3
-    Secretaria --> U9
-    Secretaria --> U11
-    ProReitoria --> U10
-    ProReitoria --> U11
-    Empresa --> U9
+**Front-end [Confirmado]**
+
+- Bootstrap `4.6.2`
+- AdminLTE `3.2.0`
+- jQuery + módulos `yii.js`
+- FontAwesome
+- Widgets Kartik (`ActiveForm`, `CheckboxX`, `KV Widgets`)
+- Summernote, Toastr, Bootbox, Pace, OverlayScrollbars, iCheck
+
+**Back-end [Confirmado]**
+
+- PHP `8.2.35`
+- Yii2 (MVC, ActiveForm, RBAC)
+- Cookie `_csrf` com `HttpOnly` e `SameSite=Lax`
+
+**API de integração [Inferido]**
+
+| Item | Versão / tecnologia |
+|---|---|
+| Linguagem | Java 8 |
+| Framework | Spring Boot 2.1.8 |
+| Segurança | Spring Security |
+| Persistência | JPA / Hibernate |
+| Banco | PostgreSQL |
+| Token | JWT (`jjwt 0.7.0`) |
+| Hash | BCrypt |
+| Build | Maven |
+
+> [!WARNING]
+> As versões do projeto de integração (Java 8, Spring Boot 2.1.8) estão defasadas. Para novas integrações, recomenda-se Java 17+ e Spring Boot 3.x, com manutenção de compatibilidade via contrato de API.
+
+### 2.4 Integrações
+
+| Integração | Direção | Protocolo | Observação |
+|---|---|---|---|
+| **Gov.br** | Entrada | OAuth/OIDC | Login único federal, desde 2023 |
+| **Cajuí Mobile** | Saída | REST/JSON | Consumo por aplicativo Android/iOS |
+| **API REST** | Bidirecional | HTTPS/JSON | Integrações e relatórios |
+| **E-mail** | Saída | SMTP | Notificações e recuperação de senha |
+| **Armazenamento** | Interno | Filesystem/objeto | Anexos e documentos |
+
+### 2.5 Implantação
+
+A topologia exata do ambiente oficial não é pública. O modelo abaixo é **[Recomendado]** para operação segura:
+
+```text
+Internet
+   │  HTTPS (443)
+   ▼
+┌─────────────┐
+│  WAF / LB   │
+└──────┬──────┘
+       ▼
+┌─────────────┐     ┌──────────────────┐
+│ Apache/PHP  │────▶│ PostgreSQL (HA)  │
+│ (2+ nós)    │     │ backup + réplica │
+└──────┬──────┘     └──────────────────┘
+       │
+       ├──▶ Armazenamento de arquivos
+       └──▶ Serviço de e-mail
 ```
 
-> 📎 Versão PNG: [`assets/img/casos-de-uso.png`](assets/img/casos-de-uso.png)
+Requisitos mínimos sugeridos:
 
-### 7.3 Sequência de login (senha e Gov.br)
+- PHP 8.2+ com extensões `pdo_pgsql`, `mbstring`, `intl`, `openssl`, `fileinfo`.
+- PostgreSQL 14+ com backupPoint-in-Time Recovery (PITR).
+- HTTPS obrigatório, TLS 1.2+.
+- Separação de ambientes (`dev`, `homolog`, `prod`).
+- Segredos em variáveis de ambiente ou cofre (nunca no repositório).
 
-```mermaid
-sequenceDiagram
-    autonumber
-    actor U as Usuário
-    participant N as Navegador
-    participant A as Apache + PHP (Yii2)
-    participant S as Sessão / Banco
-    participant G as Gov.br (opcional)
+---
 
-    U->>N: Acessa /cajui/login
-    N->>A: GET /cajui/login
-    A->>S: Cria sessão e token CSRF
-    A-->>N: HTML do formulário + cookie _csrf
-    N-->>U: Exibe tela de login
+## 3. Modelo de domínio
 
-    alt Login com senha Cajuí
-        U->>N: Informa usuário e senha
-        N->>A: POST /cajui/login (com _csrf)
-        A->>A: Valida CSRF
-        A->>S: Consulta usuário e verifica hash
-        alt Credenciais válidas
-            A->>S: Registra sessão autenticada
-            A-->>N: Redireciona para o painel
-        else Credenciais inválidas
-            A-->>N: Mensagem de erro
-        end
-    else Login com Gov.br
-        U->>N: Clica em "Entrar com Gov.br"
-        N->>A: GET /cajui/login-govbr
-        A->>G: Redireciona para autorização
-        G-->>A: Retorna código e dados do cidadão
-        A->>S: Localiza ou vincula usuário
-        A->>S: Registra sessão autenticada
-        A-->>N: Redireciona para o painel
-    end
+### 3.1 Contextos delimitados
 
-    A-->>N: Aplica RBAC conforme perfil
-    N-->>U: Exibe apenas funcionalidades permitidas
-```
+| Contexto | Responsabilidade | Schema |
+|---|---|---|
+| **Identidade e pessoas** | Usuários, pessoas, alunos, professores, unidades | `basico` |
+| **Estrutura acadêmica** | Cursos, currículos, disciplinas, períodos | `graduacao` |
+| **Oferta e matrícula** | Ofertas, turmas, contratos, matrículas | `graduacao` |
+| **Avaliação** | Avaliações, notas, faltas, recuperação | `graduacao` |
+| **Estágios (SGE)** | Empresas, convênios, seguros, validação | próprio |
+| **Atividades complementares (SGAC)** | Atividades, comprovantes, carga horária | próprio |
 
-> 📎 Versão PNG: [`assets/img/login-sequencia.png`](assets/img/login-sequencia.png)
-
-### 7.4 Sequência de lançamento de notas e fechamento do diário
-
-```mermaid
-sequenceDiagram
-    autonumber
-    actor P as Professor
-    participant UI as Diário (Yii2)
-    participant API as Camada de Aplicação
-    participant DB as PostgreSQL (graduacao)
-    participant AL as Aluno
-
-    P->>UI: Abre oferta/turma do período
-    UI->>DB: Consulta avaliações e matrículas
-    DB-->>UI: Lista de alunos e avaliações
-    P->>UI: Informa notas e presenças
-    UI->>API: Envia formulário (com CSRF)
-    API->>API: Valida período aberto e vínculo do professor
-    API->>DB: Grava nota_avaliacao e falta
-    DB-->>API: Confirmação
-
-    P->>UI: Solicita fechamento do diário
-    API->>DB: Lê nota_minima, frequencia_minima e nota_libera_recuperacao
-    API->>API: Calcula média, frequência e situação
-    alt Média abaixo do mínimo e recuperação permitida
-        API->>DB: Marca aluno para recuperação
-    else Aprovado por média e frequência
-        API->>DB: Atualiza matrícula para APROVADO
-    else Reprovado por falta ou nota
-        API->>DB: Atualiza matrícula para REPROVADO
-    end
-    API->>DB: Fecha diário (fechado = true)
-    DB-->>AL: Notas e situação ficam disponíveis
-    UI-->>P: Confirma fechamento e pendências
-```
-
-> 📎 Versão PNG: [`assets/img/lancamento-notas.png`](assets/img/lancamento-notas.png)
-
-### 7.5 Modelo entidade-relacionamento (núcleo acadêmico)
+### 3.2 Modelo entidade-relacionamento
 
 ```mermaid
 erDiagram
@@ -712,9 +376,331 @@ erDiagram
     }
 ```
 
-> 📎 Versão PNG: [`assets/img/modelo-er.png`](assets/img/modelo-er.png)
+> Versão estática: [`assets/img/modelo-er.png`](assets/img/modelo-er.png)
 
-### 7.6 Fluxo de estágio (SGE)
+### 3.3 Identidade e pessoas [Inferido]
+
+O modelo usa herança JPA `JOINED`:
+
+```text
+basico.user
+   └── basico.pessoa        (id compartilhado)
+          ├── basico.aluno
+          └── basico.professor
+```
+
+Consequências:
+
+- `user`, `pessoa`, `aluno` e `professor` compartilham o mesmo `id`.
+- Dados pessoais ficam em `pessoa`, evitando duplicação.
+- A autenticação fica em `user`; a especialização, nas tabelas filhas.
+
+### 3.4 Estrutura acadêmica [Inferido]
+
+```text
+curso 1──N curriculo 1──N disciplina
+curso 1──N ocorrencia_curso 1──N periodo_letivo 1──N oferta
+curriculo 1──N oferta
+turma 1──N oferta
+oferta 1──N professor_oferta N──1 professor
+```
+
+### 3.5 Avaliação [Inferido]
+
+```text
+aluno 1──N contrato 1──N matricula N──1 oferta
+matricula 1──N nota_avaliacao N──1 avaliacao
+matricula 1──N falta
+matricula 1──1 recuperacao
+oferta 1──N registro
+```
+
+### 3.6 Estados da matrícula
+
+```mermaid
+stateDiagram-v2
+    [*] --> PreMatricula: Inscrição / processo seletivo
+    PreMatricula --> Matriculado: Confirmação de matrícula
+    Matriculado --> Trancado: Trancamento
+    Trancado --> Matriculado: Reativação
+    Matriculado --> Aprovado: Média e frequência mínimas
+    Matriculado --> Recuperacao: Nota libera recuperação
+    Recuperacao --> Aprovado: Nota da recuperação suficiente
+    Recuperacao --> Reprovado: Nota insuficiente
+    Matriculado --> Reprovado: Frequência abaixo do mínimo
+    Matriculado --> Desistente: Abandono / não comparecimento
+    Matriculado --> Transferido: Transferência
+    Aprovado --> Concluido: Integralização do curso
+    Reprovado --> Matriculado: Nova oferta / dependência
+    Concluido --> [*]
+    Desistente --> [*]
+    Transferido --> [*]
+```
+
+> Versão estática: [`assets/img/estados-matricula.png`](assets/img/estados-matricula.png)
+
+---
+
+## 4. Módulos e funcionalidades
+
+Os casos de uso abaixo resumem as interações por perfil e delimitam o escopo funcional do sistema.
+
+```mermaid
+flowchart LR
+    Aluno(["Aluno"])
+    Professor(["Professor"])
+    Coordenacao(["Coordenação de Curso"])
+    Secretaria(["Secretaria / Registro"])
+    ProReitoria(["Pró-Reitoria / DGTI"])
+    Empresa(["Empresa / Supervisor"])
+
+    subgraph UC["Casos de uso do Cajuí"]
+        U1["Autenticar (senha ou Gov.br)"]
+        U2["Consultar notas, faltas e histórico"]
+        U3["Realizar matrícula e ajustes"]
+        U4["Solicitar declarações e requerimentos"]
+        U5["Registrar atividades complementares"]
+        U6["Lançar notas e frequência"]
+        U7["Fechar e reabrir diário"]
+        U8["Gerenciar oferta e turmas"]
+        U9["Validar estágio e convênios"]
+        U10["Gerenciar usuários, perfis e permissões"]
+        U11["Emitir relatórios e indicadores"]
+    end
+
+    Aluno --> U1
+    Aluno --> U2
+    Aluno --> U3
+    Aluno --> U4
+    Aluno --> U5
+    Professor --> U1
+    Professor --> U6
+    Professor --> U7
+    Coordenacao --> U8
+    Coordenacao --> U9
+    Coordenacao --> U11
+    Secretaria --> U3
+    Secretaria --> U9
+    Secretaria --> U11
+    ProReitoria --> U10
+    ProReitoria --> U11
+    Empresa --> U9
+```
+
+> Versão estática: [`assets/img/casos-de-uso.png`](assets/img/casos-de-uso.png)
+
+### 4.1 Autenticação
+
+| Recurso | Rota | Descrição |
+|---|---|---|
+| Login por senha | `GET/POST /cajui/login` | Formulário com proteção CSRF |
+| Login Gov.br | `GET /cajui/login-govbr` | Federação com o login único |
+| Recuperação de senha | `GET/POST /cajui/recuperar-senha` | Envio de instruções |
+| Alteração de senha | `GET/POST /cajui/alterar-senha` | Troca autenticada |
+| Busca global | `POST /index.php/cajui/search?term=` | Pesquisa no sistema |
+
+**Controles observados:** cookie `_csrf` (`HttpOnly`, `SameSite=Lax`), sessão autenticada e RBAC.
+
+> [!IMPORTANT]
+> O CPF já foi utilizado como senha de discentes (comunicado institucional de 2019). Essa prática é considerada insegura e não deve ser reutilizada. Prefira senhas fortes ou Gov.br.
+
+### 4.2 Secretaria e registro acadêmico
+
+- Cadastro e manutenção de pessoas, alunos e professores.
+- Gestão de cursos, currículos, disciplinas e pré-requisitos.
+- Matrícula, trancamento, reativação, transferência e conclusão.
+- Emissão de histórico, declarações, boletins e diplomas.
+- Controle de prazos e pendências documentais.
+
+### 4.3 Processos seletivos e ingresso
+
+- Oferta de vagas por curso e modalidade.
+- Registro de candidatos e resultados.
+- Conversão de aprovado em aluno matriculado.
+- Controle de vagas, incluindo `vaga_calouros`.
+
+### 4.4 Oferta e docência
+
+- Abertura de período letivo com parâmetros acadêmicos.
+- Criação de ofertas por período, currículo e turma.
+- Alocação de professores (`professor_oferta`).
+- Diário de classe com aulas, conteúdos, presenças e notas.
+
+### 4.5 Avaliação
+
+- Cadastro de avaliações com pontuação máxima (`max_pontos`).
+- Lançamento de notas por avaliação e matrícula.
+- Registro de faltas por aula/registro.
+- Recuperação com nota própria.
+- Cálculo de média, frequência e situação final.
+- Fechamento de diário e consolidação da matrícula.
+
+### 4.6 Gestão de estágios (SGE)
+
+| Área | Recursos |
+|---|---|
+| Empresas | `empresa`, `tipo-empresa`, `instituicoes` |
+| Convênios | `convenio`, `seguros`, `data-limite` |
+| Pessoas | `supervisor-empresa`, `responsavel-legal` |
+| Estágios | `aluno-estagios`, `novo-estagio`, `estagio` |
+| Validação | `validar-estagio`, `estagios-validados`, `assinaturas-empresa`, `assinaturas-registro` |
+| Configuração | `coordenador-curso`, `orientacao-estagios`, `permissao`, `area`, `setor`, `tipo-aproveitamento`, `proreitoria` |
+
+### 4.7 Atividades complementares (SGAC)
+
+- Catálogo de atividades por curso.
+- Registro de atividade realizada.
+- Anexo de certificados e comprovantes.
+- Validação automática ou manual.
+- Somatório de carga horária e verificação do mínimo.
+
+### 4.8 Requerimentos online
+
+- Solicitações de declarações, históricos, atividades complementares e dilação de prazo.
+- Anexos e acompanhamento de tramitação.
+- Integração com o fluxo de secretaria e coordenação.
+
+### 4.9 Relatórios e notificações
+
+- Relatórios acadêmicos e institucionais.
+- Notificações por e-mail e avisos no sistema.
+- Indicadores para gestão e pró-reitorias.
+
+---
+
+## 5. Regras de negócio
+
+### 5.1 Catálogo de regras
+
+| ID | Regra | Implementação esperada |
+|---|---|---|
+| **RN01** | Matrícula ativa exige `estado_matricula = 'MATRICULADO'` | filtro em consultas de matrícula |
+| **RN02** | Só conta como docência o vínculo com `tipo_professor = 'PROFESSOR'` | `professor_oferta` |
+| **RN03** | Oferta só recebe matrícula se `oferta.fechado = false` | validação na matrícula |
+| **RN04** | Contrato só gera matrícula se `contrato.fechado = false` | validação na matrícula |
+| **RN05** | Aprovação exige `nota >= nota_minima` **e** `frequencia >= frequencia_minima` | cálculo no fechamento |
+| **RN06** | Recuperação só é liberada se `nota >= nota_libera_recuperacao` | cálculo no fechamento |
+| **RN07** | Nota final considera avaliações e recuperação conforme o período | consolidação |
+| **RN08** | Diário fechado não aceita lançamentos sem reabertura formal | bloqueio de escrita |
+| **RN09** | Reabertura de diário em até 2 dias úteis | regulamento |
+| **RN10** | Matrícula até 7 dias antes; ajustes até 15 dias após o início | regulamento |
+| **RN11** | Atividades complementares exigem carga horária mínima | SGAC |
+| **RN12** | Estágio válido exige convênio, seguro, supervisor e validação | SGE |
+
+> [!NOTE]
+> RN01–RN08 foram inferidas de consultas SQL e campos do projeto de integração. RN09–RN10 vêm do Regulamento CONSUP nº 211/2021. RN11–RN12 são inferidas dos módulos SGE/SGAC.
+
+### 5.2 Cálculo de média e situação
+
+Fórmula de referência **[Inferido]**:
+
+```text
+média = Σ(nota_avaliacao) / Σ(max_pontos) × 10
+```
+
+Situação final:
+
+```text
+se média >= nota_minima e frequencia >= frequencia_minima:
+    APROVADO
+senão se nota >= nota_libera_recuperacao:
+    RECUPERAÇÃO
+    se nota_recuperacao >= nota_minima:
+        APROVADO
+    senão:
+        REPROVADO
+senão:
+    REPROVADO
+```
+
+> A escala e a fórmula podem variar por curso, campus ou período. Os parâmetros `nota_minima`, `frequencia_minima` e `nota_libera_recuperacao` ficam em `periodo_letivo`.
+
+---
+
+## 6. Fluxos operacionais
+
+### 6.1 Autenticação
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as Usuário
+    participant N as Navegador
+    participant A as Apache + PHP (Yii2)
+    participant S as Sessão / Banco
+    participant G as Gov.br (opcional)
+
+    U->>N: Acessa /cajui/login
+    N->>A: GET /cajui/login
+    A->>S: Cria sessão e token CSRF
+    A-->>N: HTML do formulário + cookie _csrf
+    N-->>U: Exibe tela de login
+
+    alt Login com senha Cajuí
+        U->>N: Informa usuário e senha
+        N->>A: POST /cajui/login (com _csrf)
+        A->>A: Valida CSRF
+        A->>S: Consulta usuário e verifica hash
+        alt Credenciais válidas
+            A->>S: Registra sessão autenticada
+            A-->>N: Redireciona para o painel
+        else Credenciais inválidas
+            A-->>N: Mensagem de erro
+        end
+    else Login com Gov.br
+        U->>N: Clica em "Entrar com Gov.br"
+        N->>A: GET /cajui/login-govbr
+        A->>G: Redireciona para autorização
+        G-->>A: Retorna código e dados do cidadão
+        A->>S: Localiza ou vincula usuário
+        A->>S: Registra sessão autenticada
+        A-->>N: Redireciona para o painel
+    end
+
+    A-->>N: Aplica RBAC conforme perfil
+    N-->>U: Exibe apenas funcionalidades permitidas
+```
+
+> Versão estática: [`assets/img/login-sequencia.png`](assets/img/login-sequencia.png)
+
+### 6.2 Lançamento de notas e fechamento de diário
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor P as Professor
+    participant UI as Diário (Yii2)
+    participant API as Camada de Aplicação
+    participant DB as PostgreSQL (graduacao)
+    participant AL as Aluno
+
+    P->>UI: Abre oferta/turma do período
+    UI->>DB: Consulta avaliações e matrículas
+    DB-->>UI: Lista de alunos e avaliações
+    P->>UI: Informa notas e presenças
+    UI->>API: Envia formulário (com CSRF)
+    API->>API: Valida período aberto e vínculo do professor
+    API->>DB: Grava nota_avaliacao e falta
+    DB-->>API: Confirmação
+
+    P->>UI: Solicita fechamento do diário
+    API->>DB: Lê nota_minima, frequencia_minima e nota_libera_recuperacao
+    API->>API: Calcula média, frequência e situação
+    alt Média abaixo do mínimo e recuperação permitida
+        API->>DB: Marca aluno para recuperação
+    else Aprovado por média e frequência
+        API->>DB: Atualiza matrícula para APROVADO
+    else Reprovado por falta ou nota
+        API->>DB: Atualiza matrícula para REPROVADO
+    end
+    API->>DB: Fecha diário (fechado = true)
+    DB-->>AL: Notas e situação ficam disponíveis
+    UI-->>P: Confirma fechamento e pendências
+```
+
+> Versão estática: [`assets/img/lancamento-notas.png`](assets/img/lancamento-notas.png)
+
+### 6.3 Estágio (SGE)
 
 ```mermaid
 flowchart TD
@@ -737,9 +723,9 @@ flowchart TD
     O --> P["Estágio concluído e registrado no histórico"]
 ```
 
-> 📎 Versão PNG: [`assets/img/fluxo-estagio.png`](assets/img/fluxo-estagio.png)
+> Versão estática: [`assets/img/fluxo-estagio.png`](assets/img/fluxo-estagio.png)
 
-### 7.7 Fluxo de atividades complementares (SGAC)
+### 6.4 Atividades complementares (SGAC)
 
 ```mermaid
 flowchart TD
@@ -760,655 +746,525 @@ flowchart TD
     J --> A
 ```
 
-> 📎 Versão PNG: [`assets/img/fluxo-atividades-complementares.png`](assets/img/fluxo-atividades-complementares.png)
+> Versão estática: [`assets/img/fluxo-atividades-complementares.png`](assets/img/fluxo-atividades-complementares.png)
 
-### 7.8 Estados da matrícula
+### 6.5 Jornadas de referência
 
 ```mermaid
-stateDiagram-v2
-    [*] --> PreMatricula: Inscrição / processo seletivo
-    PreMatricula --> Matriculado: Confirmação de matrícula
-    Matriculado --> Trancado: Trancamento
-    Trancado --> Matriculado: Reativação
-    Matriculado --> Aprovado: Média e frequência mínimas
-    Matriculado --> Recuperacao: Nota libera recuperação
-    Recuperacao --> Aprovado: Nota da recuperação suficiente
-    Recuperacao --> Reprovado: Nota insuficiente
-    Matriculado --> Reprovado: Frequência abaixo do mínimo
-    Matriculado --> Desistente: Abandono / não comparecimento
-    Matriculado --> Transferido: Transferência
-    Aprovado --> Concluido: Integralização do curso
-    Reprovado --> Matriculado: Nova oferta / dependência
-    Concluido --> [*]
-    Desistente --> [*]
-    Transferido --> [*]
+flowchart TD
+    A["Acessa o Cajuí"] --> B{"Tem conta?"}
+    B -->|Não| C["Primeiro acesso / recuperação"]
+    B -->|Sim| D["Login com senha ou Gov.br"]
+    C --> D
+    D --> E["Painel do aluno"]
+    E --> F["Consulta oferta do período"]
+    F --> G["Realiza matrícula e ajustes"]
+    G --> H["Acompanha aulas, notas e faltas"]
+    H --> I{"Precisa de declaração ou requerimento?"}
+    I -->|Sim| J["Abre solicitação com anexos"]
+    I -->|Não| K["Segue no semestre"]
+    J --> L["Acompanha tramitação"]
+    K --> M["Consulta resultado final"]
+    L --> M
+    M --> N{"Concluiu o curso?"}
+    N -->|Sim| O["Solicita histórico e diploma"]
+    N -->|Não| F
 ```
-
-> 📎 Versão PNG: [`assets/img/estados-matricula.png`](assets/img/estados-matricula.png)
 
 ---
 
-## 8. Arquitetura e stack tecnológico
+## 7. Referência de dados
 
-### 8.1 O que foi confirmado no site oficial
+### 7.1 Schemas
 
-A inspeção do site público `cajui.ifnmg.edu.br` (sem autenticação) confirmou os seguintes elementos:
-
-| Camada | Tecnologia | Evidência |
+| Schema | Finalidade | Tabelas principais |
 |---|---|---|
-| Servidor web | **Apache 2.4.41 (Ubuntu)** | cabeçalho `Server` |
-| Linguagem | **PHP 8.2.35** | cabeçalho `X-Powered-By` |
-| Framework | **Yii2** | estrutura de assets, CSRF, rotas `/cajui/...` |
-| CSS | **Bootstrap 4.6.2**, **AdminLTE 3.2.0** | assets versionados |
-| JavaScript | **jQuery**, módulos Yii `yii.js` | assets e `cajui.js` |
-| Ícones | **FontAwesome** | assets |
-| Widgets | **Kartik** (ActiveForm, CheckboxX, KV Widgets) | CSS/JS observados |
-| Editor | **Summernote** | assets |
-| Notificações | **Toastr**, **Bootbox** | assets |
-| UI extra | **Pace**, **OverlayScrollbars**, **iCheck** | assets |
-| Segurança web | Cookie `_csrf`, `HttpOnly`, `SameSite=Lax` | cabeçalhos |
+| `basico` | Pessoas, usuários, unidades e localidades | `user`, `pessoa`, `aluno`, `professor`, `unidade`, `cidade`, `estado`, `perfis` |
+| `graduacao` | Estrutura e vida acadêmica | `curso`, `ocorrencia_curso`, `curriculo`, `disciplina`, `periodo_letivo`, `oferta`, `turma`, `professor_oferta`, `contrato`, `matricula`, `avaliacao`, `nota_avaliacao`, `registro`, `falta`, `recuperacao` |
 
-O arquivo `cajui.js` traz metadados relevantes:
-
-```text
-Copyright (c) 2016, IFNMG
-Licença: MIT License
-Link: http://cajui.ifnmg.edu.br/
-Módulo JavaScript para Cajui (Yii2)
-```
-
-Também foi identificado o endpoint de busca global:
-
-```http
-POST /index.php/cajui/search?term=<termo>
-```
-
-### 8.2 O que foi inferido do projeto de integração
-
-O repositório público **`gustavoacinfo/cajuiapp-back`** implementa uma **API de integração** em Java para o domínio acadêmico do Cajuí. Ele não é o sistema oficial, mas revela com alta fidelidade a **estrutura de dados** e parte das **regras de negócio**.
-
-| Item | Tecnologia / versão |
-|---|---|
-| Linguagem | **Java 8** |
-| Framework | **Spring Boot 2.1.8** |
-| Segurança | **Spring Security** |
-| Persistência | **JPA / Hibernate** |
-| Banco | **PostgreSQL** |
-| Autenticação | **JWT** (`jjwt 0.7.0`) |
-| Build | **Maven** |
-| Hash de senha | **BCrypt** |
-| Schemas | `basico`, `graduacao` |
-
-> ⚠️ **Ressalva importante:** esse projeto é de terceiros e pode estar desatualizado ou divergir do sistema oficial. Ele é usado aqui como **fonte de inferência**, não como verdade absoluta.
-
-### 8.3 Arquitetura lógica recomendada
-
-```text
-┌─────────────────────────────────────────────────────────────┐
-│                        Clientes                             │
-│   Web (Bootstrap/AdminLTE)   ·   Mobile   ·   Gov.br        │
-└───────────────────────────┬─────────────────────────────────┘
-                            │ HTTPS
-┌───────────────────────────▼─────────────────────────────────┐
-│                    Apache 2.4 + PHP 8.2                     │
-│  ┌───────────────────────────────────────────────────────┐  │
-│  │                 Yii2 (MVC + módulos)                  │  │
-│  │  Controllers · Models · Views · Widgets · RBAC        │  │
-│  └───────────────────────────────────────────────────────┘  │
-│  ┌──────────────┐  ┌──────────────┐  ┌──────────────────┐   │
-│  │ Autenticação │  │  Regras de   │  │   API REST/JSON  │   │
-│  │ CSRF/Gov.br  │  │   negócio    │  │   (integrações)  │   │
-│  └──────────────┘  └──────────────┘  └──────────────────┘   │
-└───────────────────────────┬─────────────────────────────────┘
-                            │
-┌───────────────────────────▼─────────────────────────────────┐
-│                     PostgreSQL                              │
-│        schema basico        ·        schema graduacao       │
-└─────────────────────────────────────────────────────────────┘
-```
-
-### 8.4 Por que um monólito modular faz sentido aqui
-
-O Cajuí é um sistema **transacional e fortemente acoplado por regras acadêmicas**. Um monólito modular:
-
-- simplifica transações (matrícula + notas + histórico no mesmo banco);
-- reduz latência entre módulos;
-- facilita auditoria e consistência;
-- é mais barato de operar do que microsserviços.
-
-O caminho de evolução recomendado **não é reescrever tudo**, mas **modularizar** (separar estágio, atividades complementares, requerimentos e relatórios) e expor **APIs estáveis** para o aplicativo e integrações.
-
-### 8.5 Integrações
-
-| Integração | Descrição | Evidência |
-|---|---|---|
-| **Gov.br** | Login único federal | notícia oficial 2023 |
-| **Cajuí Mobile** | Aplicativo acadêmico Android/iOS | notícias e perfis profissionais |
-| **API REST** | Consumo por apps e relatórios | projeto `cajuiapp-back` |
-| **E-mail** | Notificações e recuperação de senha | rotas e fluxo |
-| **Armazenamento** | Anexos de requerimentos e estágios | notícias e SGE |
-
----
-
-## 9. Banco de dados
-
-### 9.1 Organização por schemas
-
-O projeto de integração indica dois schemas principais:
-
-| Schema | Finalidade | Exemplos |
-|---|---|---|
-| **`basico`** | Pessoas, usuários, unidades e localidades | `user`, `pessoa`, `aluno`, `professor`, `unidade`, `cidade`, `estado`, `perfis` |
-| **`graduacao`** | Estrutura e vida acadêmica | `curso`, `curriculo`, `disciplina`, `periodo_letivo`, `oferta`, `turma`, `matricula`, `avaliacao`, `nota_avaliacao`, `falta`, `recuperacao`, `registro` |
-
-Essa separação é uma boa prática: isola o **cadastro institucional** (`basico`) do **domínio acadêmico** (`graduacao`).
-
-### 9.2 Herança de usuários
-
-O modelo usa herança JPA **`JOINED`**:
-
-```text
-basico.user
-   └── basico.pessoa        (id compartilhado)
-          ├── basico.aluno
-          └── basico.professor
-```
-
-Isso significa que `user`, `pessoa`, `aluno` e `professor` compartilham o mesmo `id`. É um desenho correto para evitar duplicação de dados pessoais.
-
-```mermaid
-erDiagram
-    USER ||--|| PESSOA : "mesmo id"
-    PESSOA ||--o| ALUNO : "especializa"
-    PESSOA ||--o| PROFESSOR : "especializa"
-```
-
-### 9.3 Principais tabelas
+### 7.2 Dicionário de dados
 
 #### `basico.user`
 
-| Coluna | Tipo | Observação |
-|---|---|---|
-| `id` | inteiro PK | compartilhado com `pessoa` |
-| `username` | texto | login |
-| `apelido` | texto | nome de exibição |
-| `auth_key` | texto | chave de autenticação |
-| `password_reset_token` | texto | recuperação de senha |
-| `status` | booleano | ativo/inativo |
-| `created_at` / `updated_at` | inteiro | auditoria (timestamp Unix) |
+| Coluna | Tipo | Restrição | Descrição |
+|---|---|---|---|
+| `id` | inteiro | PK | Compartilhado com `pessoa` |
+| `username` | texto | único | Login |
+| `apelido` | texto | | Nome de exibição |
+| `auth_key` | texto | | Chave de autenticação |
+| `password_reset_token` | texto | | Token de recuperação |
+| `status` | booleano | | Ativo/inativo |
+| `created_at` | inteiro | | Timestamp Unix |
+| `updated_at` | inteiro | | Timestamp Unix |
 
 #### `basico.pessoa`
 
-| Coluna | Tipo | Observação |
+| Coluna | Tipo | Descrição |
 |---|---|---|
-| `id` | inteiro PK/FK | herda de `user` |
-| `nome` | texto | nome completo |
-| `nome_social` | texto | nome social |
-| `email` / `email_alternativo` | texto | contato |
-| `cpf` | texto | dado pessoal sensível (LGPD) |
-| `data_nascimento` | data | dado pessoal |
-| `sexo`, `estado_civil` | texto | dados demográficos |
-| `unidade_id` | FK | campus/unidade |
-| `lattes` | texto | currículo Lattes |
+| `id` | inteiro | PK/FK para `user` |
+| `nome` | texto | Nome completo |
+| `nome_social` | texto | Nome social |
+| `email` | texto | E-mail principal |
+| `email_alternativo` | texto | E-mail alternativo |
+| `cpf` | texto | Dado pessoal sensível |
+| `data_nascimento` | data | Dado pessoal |
+| `sexo` | texto | Dado demográfico |
+| `estado_civil` | texto | Dado demográfico |
+| `unidade_id` | inteiro | FK para `unidade` |
+| `lattes` | texto | Currículo Lattes |
 
 #### `graduacao.periodo_letivo`
 
-| Coluna | Tipo | Observação |
+| Coluna | Tipo | Descrição |
 |---|---|---|
-| `id` | inteiro PK | |
-| `ano`, `semestre` | inteiro | identificação |
-| `ocorrencia_curso_id` | FK | curso/oferta |
-| `data_inicio`, `data_fim` | data | vigência |
-| `nota_minima` | decimal | regra de aprovação |
-| `frequencia_minima` | decimal | regra de frequência |
-| `nota_libera_recuperacao` | decimal | regra de recuperação |
-| `fechado` | booleano | bloqueio do período |
-| `modalidade` | texto | presencial/EAD |
+| `id` | inteiro | PK |
+| `ano` | inteiro | Ano letivo |
+| `semestre` | inteiro | Semestre |
+| `ocorrencia_curso_id` | inteiro | FK para `ocorrencia_curso` |
+| `data_inicio` | data | Início da vigência |
+| `data_fim` | data | Fim da vigência |
+| `nota_minima` | decimal | Nota mínima para aprovação |
+| `frequencia_minima` | decimal | Frequência mínima |
+| `nota_libera_recuperacao` | decimal | Nota que libera recuperação |
+| `fechado` | booleano | Bloqueio do período |
+| `modalidade` | texto | Presencial/EAD |
 
 #### `graduacao.oferta`
 
-| Coluna | Tipo | Observação |
+| Coluna | Tipo | Descrição |
 |---|---|---|
-| `id` | inteiro PK | |
-| `periodo_letivo_id` | FK | período |
-| `curriculo_id` | FK | currículo |
-| `turma_id` | FK | turma |
-| `vaga` / `vaga_calouros` | inteiro | controle de vagas |
-| `fechado` | booleano | bloqueia novas matrículas |
-| `usa_diario` | booleano | se usa diário |
-| `objetivo_geral`, `objetivos_especifico` | texto | plano de ensino |
+| `id` | inteiro | PK |
+| `periodo_letivo_id` | inteiro | FK para `periodo_letivo` |
+| `curriculo_id` | inteiro | FK para `curriculo` |
+| `turma_id` | inteiro | FK para `turma` |
+| `vaga` | inteiro | Vagas totais |
+| `vaga_calouros` | inteiro | Vagas para calouros |
+| `fechado` | booleano | Bloqueia novas matrículas |
+| `usa_diario` | booleano | Indica uso de diário |
+| `objetivo_geral` | texto | Plano de ensino |
+| `objetivos_especifico` | texto | Plano de ensino |
 
 #### `graduacao.matricula`
 
-| Coluna | Tipo | Observação |
+| Coluna | Tipo | Descrição |
 |---|---|---|
-| `id` | inteiro PK | |
-| `oferta_id` | FK | oferta |
-| `curriculo_id` | FK | currículo |
-| `contrato_id` | FK | contrato do aluno |
-| `estado_matricula` | texto | ex.: `MATRICULADO` |
-| `tipo_matricula` | texto | ex.: normal, dependência |
-| `frequencia` | inteiro | frequência consolidada |
-| `nota_final` | inteiro | nota consolidada |
-| `data_inicio`, `data_fim` | data | vigência |
+| `id` | inteiro | PK |
+| `oferta_id` | inteiro | FK para `oferta` |
+| `curriculo_id` | inteiro | FK para `curriculo` |
+| `contrato_id` | inteiro | FK para `contrato` |
+| `estado_matricula` | texto | Ex.: `MATRICULADO` |
+| `tipo_matricula` | texto | Ex.: normal, dependência |
+| `frequencia` | inteiro | Frequência consolidada |
+| `nota_final` | inteiro | Nota consolidada |
+| `data_inicio` | data | Início da matrícula |
+| `data_fim` | data | Fim da matrícula |
 
-#### `graduacao.avaliacao` e `graduacao.nota_avaliacao`
+#### `graduacao.avaliacao` / `graduacao.nota_avaliacao`
 
-| Tabela | Coluna | Observação |
+| Tabela | Coluna | Tipo | Descrição |
+|---|---|---|---|
+| `avaliacao` | `id` | inteiro | PK |
+| `avaliacao` | `oferta_id` | inteiro | FK para `oferta` |
+| `avaliacao` | `descricao` | texto | Descrição |
+| `avaliacao` | `max_pontos` | inteiro | Pontuação máxima |
+| `nota_avaliacao` | `id` | inteiro | PK |
+| `nota_avaliacao` | `avaliacao_id` | inteiro | FK para `avaliacao` |
+| `nota_avaliacao` | `matricula_id` | inteiro | FK para `matricula` |
+| `nota_avaliacao` | `nota` | inteiro | Nota obtida |
+
+#### `graduacao.falta` / `graduacao.recuperacao`
+
+| Tabela | Coluna | Tipo | Descrição |
+|---|---|---|---|
+| `falta` | `id` | inteiro | PK (gerado no mapeamento) |
+| `falta` | `matricula_id` | inteiro | FK para `matricula` |
+| `falta` | `registro_id` | inteiro | FK para `registro` |
+| `falta` | `presenca` | booleano | Presença na aula |
+| `recuperacao` | `id` | inteiro | PK |
+| `recuperacao` | `matricula_id` | inteiro | FK para `matricula` |
+| `recuperacao` | `nota` | inteiro | Nota da recuperação |
+
+> [!NOTE]
+> O projeto de integração registra que a tabela `falta` **não possui `id`** no banco original. O mapeamento JPA cria um identificador para viabilizar a entidade. Trata-se de dívida técnica que deve ser resolvida com chave primária explícita.
+
+### 7.3 Auditoria
+
+Tabelas principais utilizam:
+
+| Coluna | Tipo | Uso |
 |---|---|---|
-| `avaliacao` | `id`, `oferta_id`, `descricao`, `max_pontos` | define a avaliação |
-| `nota_avaliacao` | `id`, `avaliacao_id`, `matricula_id`, `nota` | nota do aluno |
+| `created_at` | inteiro | Timestamp de criação (Unix) |
+| `updated_at` | inteiro | Timestamp de atualização |
+| `created_by` | inteiro | Usuário criador (quando presente) |
+| `updated_by` | inteiro | Usuário atualizador (quando presente) |
 
-#### `graduacao.falta` e `graduacao.recuperacao`
+**[Recomendado]** padronizar auditoria em todas as tabelas sensíveis e manter log de alterações com valor anterior e novo, especialmente para `nota_avaliacao`, `matricula` e `recuperacao`.
 
-| Tabela | Coluna | Observação |
-|---|---|---|
-| `falta` | `id`, `matricula_id`, `registro_id`, `presenca` | registro de presença |
-| `recuperacao` | `id`, `matricula_id`, `nota` | nota de recuperação |
+### 7.4 Índices e restrições recomendados
 
-> **Nota técnica:** o próprio código do projeto de integração comenta que a tabela `falta` **não possui ID** no banco original — um indício de dívida técnica que a documentação registra. O mapeamento JPA cria um `id` para funcionar.
-
-### 9.4 Relacionamentos principais
-
-```text
-curso 1──N curriculo 1──N disciplina
-curso 1──N ocorrencia_curso 1──N periodo_letivo 1──N oferta
-curriculo 1──N oferta
-turma 1──N oferta
-oferta 1──N professor_oferta N──1 professor
-aluno 1──N contrato 1──N matricula N──1 oferta
-matricula 1──N nota_avaliacao N──1 avaliacao
-matricula 1──N falta
-matricula 1──1 recuperacao
-oferta 1──N registro
+```sql
+-- Integridade e desempenho (recomendado)
+CREATE INDEX idx_matricula_oferta      ON graduacao.matricula (oferta_id);
+CREATE INDEX idx_matricula_contrato    ON graduacao.matricula (contrato_id);
+CREATE INDEX idx_nota_avaliacao_avaliacao ON graduacao.nota_avaliacao (avaliacao_id);
+CREATE INDEX idx_nota_avaliacao_matricula ON graduacao.nota_avaliacao (matricula_id);
+CREATE INDEX idx_falta_matricula       ON graduacao.falta (matricula_id);
+CREATE INDEX idx_oferta_periodo        ON graduacao.oferta (periodo_letivo_id);
+CREATE UNIQUE INDEX uq_nota_avaliacao  ON graduacao.nota_avaliacao (avaliacao_id, matricula_id);
 ```
-
-### 9.5 Auditoria
-
-As tabelas principais usam colunas de auditoria:
-
-- `created_at` e `updated_at` (timestamps Unix);
-- `created_by` e `updated_by` (quando presentes).
-
-**Recomendação:** padronizar auditoria em todas as tabelas sensíveis e manter **log de alterações** (quem mudou, quando, valor anterior e novo), especialmente em notas e matrículas.
 
 ---
 
-## 10. APIs e rotas
+## 8. Referência de API
 
-### 10.1 Rotas web públicas observadas
+### 8.1 Rotas web
 
-| Método | Rota | Finalidade |
+| Método | Rota | Autenticação | Descrição |
+|---|---|---|---|
+| `GET/POST` | `/cajui/login` | pública | Login por senha |
+| `GET` | `/cajui/login-govbr` | pública | Login Gov.br |
+| `GET/POST` | `/cajui/recuperar-senha` | pública | Recuperação de senha |
+| `GET/POST` | `/cajui/alterar-senha` | autenticada | Alteração de senha |
+| `POST` | `/index.php/cajui/search?term=` | autenticada | Busca global |
+
+### 8.2 Endpoints REST [Inferido]
+
+| Recurso | Base | Métodos observados |
 |---|---|---|
-| GET/POST | `/cajui/login` | autenticação |
-| GET | `/cajui/login-govbr` | login via Gov.br |
-| GET/POST | `/cajui/recuperar-senha` | recuperação de senha |
-| GET/POST | `/cajui/alterar-senha` | alteração de senha |
-| POST | `/index.php/cajui/search?term=...` | busca global |
+| Autenticação | `/login`, `/auth/refresh_token` | `POST` |
+| Usuário | `/usuario` | `GET`, `PUT` |
+| Pessoa | `/pessoa` | `GET` |
+| Aluno | `/aluno` | `GET` |
+| Professor | `/professor` | `GET` |
+| Unidade | `/unidade` | `GET` |
+| Cidade | `/cidade` | `GET` |
+| Estado | `/estado` | `GET` |
+| Curso | `/curso` | `GET` |
+| Currículo | `/curriculo` | `GET` |
+| Disciplina | `/disciplina` | `GET` |
+| Ocorrência de curso | `/ocorrenciacurso` | `GET` |
+| Período letivo | `/periodoletivo` | `GET` |
+| Oferta | `/oferta` | `GET` |
+| Turma | `/turma` | `GET` |
+| Professor/oferta | `/professoroferta` | `GET` |
+| Contrato | `/contrato` | `GET` |
+| Matrícula | `/matricula` | `GET` |
+| Avaliação | `/avaliacao` | `GET` |
+| Nota de avaliação | `/notaavaliacao` | `GET` |
+| Registro | `/registro` | `GET` |
+| Falta | `/falta` | `GET` |
+| Recuperação | `/recuperacao` | `GET` |
 
-### 10.2 Rotas do módulo de estágios (SGE)
+### 8.3 Autenticação JWT [Inferido]
 
-Identificadas na suíte pública `matheus-sl2/sge-cajui-e2e-testes`:
-
-| Área | Rotas |
-|---|---|
-| Estágios do aluno | `/gestaoestagio/aluno-estagios`, `/novo-estagio`, `/estagio` |
-| Empresas e convênios | `/empresa`, `/convenio`, `/instituicoes`, `/tipo-empresa` |
-| Pessoas | `/supervisor-empresa`, `/responsavel-legal` |
-| Documentos | `/seguros`, `/data-limite`, `/relatorios` |
-| Validação | `/validar-estagio`, `/estagios-validados`, `/assinaturas-empresa`, `/assinaturas-registro` |
-| Configuração | `/coordenador-curso`, `/orientacao-estagios`, `/permissao`, `/area`, `/setor`, `/tipo-aproveitamento`, `/proreitoria` |
-
-### 10.3 Endpoints REST do projeto de integração
-
-O projeto `cajuiapp-back` expõe endpoints REST (em sua maioria `GET`) para o domínio acadêmico:
-
-| Recurso | Base | Observação |
-|---|---|---|
-| Autenticação | `/login`, `/auth/refresh_token` | JWT |
-| Pessoas | `/usuario`, `/pessoa`, `/aluno`, `/professor` | cadastro |
-| Localidades | `/unidade`, `/cidade`, `/estado` | apoio |
-| Curso | `/curso`, `/curriculo`, `/disciplina`, `/ocorrenciacurso` | estrutura |
-| Período | `/periodoletivo` | parâmetros |
-| Oferta | `/oferta`, `/turma`, `/professoroferta`, `/contrato` | oferta |
-| Matrícula | `/matricula` | vida acadêmica |
-| Avaliação | `/avaliacao`, `/notaavaliacao`, `/recuperacao` | notas |
-| Diário | `/registro`, `/falta` | aulas e presença |
-
-### 10.4 Autenticação JWT (projeto de integração)
-
-Fluxo observado:
+**Requisição**
 
 ```http
 POST /login
 Content-Type: application/json
 
 {
-  "username": "exemplo",
+  "username": "usuario",
   "senha": "********"
 }
 ```
 
-Resposta:
+**Resposta**
 
 ```http
 HTTP/1.1 200 OK
 Authorization: Bearer <token>
+Content-Type: application/json
+
+{
+  "username": "usuario"
+}
 ```
 
-- O token é validado pelo filtro padrão do **Spring Security**.
-- Expiração observada: **1.200.000 ms** (20 minutos).
-- Há endpoint de **refresh** (`/auth/refresh_token`).
+**Parâmetros do token**
 
-> ⚠️ **Achado de segurança:** o projeto de integração usa o campo `auth_key` como credencial no `UserDetailsServiceImpl`, o que não é o padrão do Yii2 e merece atenção. Além disso, o segredo JWT e a senha do banco estão **hardcoded** em arquivos de configuração. Em produção, isso é inaceitável: use **variáveis de ambiente** ou um cofre de segredos.
+| Item | Valor observado |
+|---|---|
+| Algoritmo | HMAC (assinatura simétrica) |
+| Expiração | 1.200.000 ms (20 minutos) |
+| Renovação | `POST /auth/refresh_token` |
+| Header | `Authorization: Bearer <token>` |
 
-### 10.5 Exemplo de consumo (cliente)
+**Exemplo de consumo**
 
 ```bash
-# 1) Autenticar
 TOKEN=$(curl -s -X POST https://exemplo/api/login \
   -H "Content-Type: application/json" \
   -d '{"username":"usuario","senha":"senha"}' \
   | jq -r '.token')
 
-# 2) Consultar matrículas
 curl -s https://exemplo/api/matricula \
   -H "Authorization: Bearer $TOKEN"
 ```
 
+### 8.4 Boas práticas de contrato **[Recomendado]**
+
+- Versionar a API (`/v1/...`).
+- Publicar contrato **OpenAPI 3.1**.
+- Padronizar erros com `application/problem+json` (RFC 9457).
+- Usar paginação por cursor ou `page`/`page_size`.
+- Aplicar `ETag`/`If-None-Match` em consultas de leitura.
+- Limitar taxa por cliente (`429 Too Many Requests`).
+
+Exemplo de erro padronizado:
+
+```json
+{
+  "type": "https://api.exemplo/errors/validation",
+  "title": "Dados inválidos",
+  "status": 422,
+  "detail": "O campo 'nota' deve estar entre 0 e max_pontos.",
+  "instance": "/v1/notaavaliacao"
+}
+```
+
 ---
 
-## 11. Segurança e LGPD
+## 9. Segurança
 
-### 11.1 Controles observados
+### 9.1 Controles observados
 
-| Controle | Situação | Evidência |
+| Controle | Status | Evidência |
 |---|---|---|
-| **CSRF** | presente | cookie `_csrf` e meta tag |
-| **Cookie HttpOnly** | presente | cabeçalho `Set-Cookie` |
-| **SameSite=Lax** | presente | cabeçalho |
-| **Sessão autenticada** | presente | fluxo de login |
-| **RBAC** | presente | `admin.js` e telas de permissão |
-| **Gov.br** | presente | notícia oficial e rota |
-| **HTTPS** | esperado em produção | site oficial |
+| CSRF | Ativo | cookie `_csrf` + meta tag |
+| `HttpOnly` | Ativo | cabeçalho `Set-Cookie` |
+| `SameSite=Lax` | Ativo | cabeçalho |
+| Sessão autenticada | Ativo | fluxo de login |
+| RBAC | Ativo | `admin.js` e telas de permissão |
+| Gov.br | Ativo | notícia oficial e rota |
+| HTTPS | Esperado em produção | site oficial |
 
-### 11.2 Riscos identificados no projeto de integração
+### 9.2 Riscos identificados no projeto de integração
 
-Estes achados são do **projeto público de integração**, não necessariamente do sistema oficial. Ainda assim, servem de alerta:
+> [!WARNING]
+> Os itens abaixo foram observados no projeto público `cajuiapp-back`. Não há confirmação de que ocorram no sistema oficial, mas servem como alerta de referência.
 
-1. **GETs públicos** em `/avaliacao/**`, `/falta/**`, `/registro/**`, `/matricula/**`, `/oferta/**`, `/professoroferta/**` e `/usuario/**` — possível exposição de dados.
-2. **Segredo JWT hardcoded** no `application.properties`.
-3. **Senha do banco hardcoded** no `DataConfiguration`.
-4. **`auth_key` usado como credencial** no `UserDetailsServiceImpl`.
-5. **Ausência de paginação/limites** em alguns endpoints (risco de vazamento em massa).
+| ID | Risco | Impacto | Recomendação |
+|---|---|---|---|
+| **SEC-01** | `GET` público em `/avaliacao/**`, `/falta/**`, `/registro/**`, `/matricula/**`, `/oferta/**`, `/professoroferta/**`, `/usuario/**` | Exposição de dados | Exigir autenticação e autorização |
+| **SEC-02** | Segredo JWT hardcoded | Falsificação de token | Mover para variável de ambiente/cofre |
+| **SEC-03** | Senha de banco hardcoded | Comprometimento do banco | Rotação + cofre de segredos |
+| **SEC-04** | `auth_key` usado como credencial | Autenticação indevida | Usar hash de senha dedicado |
+| **SEC-05** | Ausência de paginação/limites | Vazamento em massa | Paginação + rate limit |
 
-### 11.3 Dados pessoais tratados (LGPD)
+### 9.3 LGPD
 
 O Cajuí trata dados pessoais e dados pessoais sensíveis. Inventário mínimo:
 
 | Categoria | Exemplos | Base legal provável |
 |---|---|---|
-| Identificação | nome, CPF, RG, data de nascimento | execução de política pública / obrigação legal |
-| Contato | e-mail, telefone, endereço | execução de política pública |
-| Acadêmico | matrícula, notas, frequência, histórico | execução de política pública |
-| Financeiro/benefícios | bolsas, auxílios | execução de política pública |
-| Saúde/deficiência | laudos, adaptações | consentimento / obrigação legal (dados sensíveis) |
+| Identificação | nome, CPF, RG, nascimento | política pública / obrigação legal |
+| Contato | e-mail, telefone, endereço | política pública |
+| Acadêmico | matrícula, notas, frequência, histórico | política pública |
+| Benefícios | bolsas e auxílios | política pública |
+| Saúde/deficiência | laudos e adaptações | consentimento / obrigação legal |
 | Estágio | empresa, supervisor, seguro | execução de contrato |
 
-**Princípios LGPD aplicáveis:**
+Princípios aplicáveis: minimização, finalidade, segurança, transparência, retenção definida e atendimento aos direitos do titular.
 
-- **minimização**: coletar apenas o necessário;
-- **finalidade**: usar os dados apenas para fins acadêmicos;
-- **segurança**: criptografia em trânsito, controle de acesso, logs;
-- **transparência**: informar o titular sobre tratamento;
-- **retenção**: definir prazos e descarte seguro;
-- **direitos do titular**: acesso, correção, portabilidade quando aplicável.
+### 9.4 Checklist de hardening **[Recomendado]**
 
-### 11.4 Recomendações de segurança
-
-1. Aplicar **RBAC no servidor** em todas as rotas.
-2. Remover **segredos do código**; usar variáveis de ambiente/cofre.
-3. Exigir **HTTPS** e HSTS.
-4. Implementar **rate limiting** e **proteção contra força bruta**.
-5. Registrar **auditoria** de acessos e alterações sensíveis.
-6. Revisar **permissões de GET** que exponham dados.
-7. Padronizar **hash de senha** (BCrypt/Argon2) e política de senha forte.
-8. Criar **plano de resposta a incidentes** e **DPO** institucional.
-9. Fazer **backup criptografado** e testar restauração.
-10. Realizar **testes de segurança** periódicos (SAST/DAST).
+- [ ] RBAC validado no servidor em todas as rotas.
+- [ ] Segredos fora do código (ambiente/cofre).
+- [ ] HTTPS + HSTS.
+- [ ] Rate limiting e proteção contra força bruta.
+- [ ] Auditoria de acessos e alterações sensíveis.
+- [ ] Revisão de permissões de `GET`.
+- [ ] Hash de senha com BCrypt/Argon2 e política forte.
+- [ ] Plano de resposta a incidentes e DPO institucional.
+- [ ] Backup criptografado com teste de restauração.
+- [ ] SAST/DAST periódicos.
 
 ---
 
-## 12. Metodologia, evidências e limitações
+## 10. Operação e implantação
 
-### 12.1 Como este documento foi produzido
+### 10.1 Requisitos
 
-1. **Leitura do regulamento oficial** (Resolução CONSUP nº 211/2021).
-2. **Inspeção do site público** (HTML, CSS, JS, cabeçalhos e rotas), sem autenticação.
-3. **Análise de notícias institucionais** sobre Gov.br, requerimentos e senhas.
-4. **Inspeção de projetos públicos de integração**:
-   - `gustavoacinfo/cajuiapp-back` (API Java/Spring);
-   - `matheus-sl2/sge-cajui-e2e-testes` (testes do SGE);
-   - `peulearning/module-cajui-SGAC` (módulo de atividades complementares).
-5. **Modelagem** dos fluxos em Mermaid e validação de renderização.
-6. **Redação** com separação explícita entre fato, inferência e recomendação.
+| Componente | Versão mínima |
+|---|---|
+| PHP | 8.2 |
+| Extensões PHP | `pdo_pgsql`, `mbstring`, `intl`, `openssl`, `fileinfo` |
+| Apache | 2.4 |
+| PostgreSQL | 14 |
+| Node (build de assets) | 18+ (se aplicável) |
 
-### 12.2 Matriz de evidências
+### 10.2 Configuração **[Recomendado]**
+
+Use variáveis de ambiente para credenciais:
+
+```env
+APP_ENV=production
+APP_URL=https://cajui.exemplo.edu.br
+DB_HOST=db.internal
+DB_PORT=5432
+DB_NAME=cajui
+DB_USER=cajui_app
+DB_PASSWORD=<segredo>
+JWT_SECRET=<segredo>
+JWT_TTL=1200000
+MAIL_HOST=smtp.internal
+MAIL_PORT=587
+GOVBR_CLIENT_ID=<id>
+GOVBR_CLIENT_SECRET=<segredo>
+```
+
+> Nunca versione `.env` nem credenciais. Mantenha `.env.example` apenas com valores fictícios.
+
+### 10.3 Backup e recuperação
+
+| Item | Política sugerida |
+|---|---|
+| Frequência | Diária (full) + WAL contínuo |
+| Retenção | 30 dias (diário), 12 meses (mensal) |
+| Criptografia | Em repouso e em trânsito |
+| Teste de restauração | Mensal |
+| RPO | ≤ 15 minutos |
+| RTO | ≤ 4 horas |
+
+### 10.4 Monitoramento e logs
+
+- Métricas: latência, taxa de erro, conexões ao banco, uso de disco.
+- Logs estruturados (JSON) com `request_id`, usuário e rota.
+- Alertas para falhas de login, picos de erro e indisponibilidade.
+- Retenção de logs compatível com LGPD e auditoria.
+
+### 10.5 Runbook
+
+| Cenário | Ação |
+|---|---|
+| Erro 5xx generalizado | Verificar Apache/PHP, logs e conexão com o banco |
+| Lentidão | Analisar consultas lentas e índices |
+| Falha de login | Verificar sessão, CSRF e Gov.br |
+| Disco cheio | Limpar assets temporários e anexos órfãos |
+| Incidente de segurança | Isolar, preservar evidências, notificar DPO |
+| Rollback | Reverter para a última release estável e restaurar backup se necessário |
+
+---
+
+## 11. Verificação e limitações
+
+### 11.1 Fontes
+
+| Fonte | Tipo | Uso |
+|---|---|---|
+| Site `cajui.ifnmg.edu.br` | Primária | Cabeçalhos, assets, rotas públicas |
+| Resolução CONSUP nº 211/2021 | Primária | Finalidade, atribuições, prazos |
+| Portal e notícias do IFNMG | Primária | Gov.br, requerimentos, histórico |
+| `gustavoacinfo/cajuiapp-back` | Secundária | Modelo de dados e regras (inferência) |
+| `matheus-sl2/sge-cajui-e2e-testes` | Secundária | Rotas e perfis do SGE |
+| `peulearning/module-cajui-SGAC` | Secundária | Estrutura do SGAC |
+
+### 11.2 Matriz de verificação
 
 | Afirmação | Fonte | Confiança |
 |---|---|---|
-| O Cajuí é o sistema acadêmico oficial do IFNMG | Portal IFNMG + regulamento | **Alta** |
-| O sistema usa PHP + Yii2 | Cabeçalhos e assets do site | **Alta** |
-| O front-end usa Bootstrap 4 + AdminLTE 3 | Assets versionados | **Alta** |
-| Há login via Gov.br | Notícia oficial 2023 + rota | **Alta** |
-| Existem schemas `basico` e `graduacao` | Projeto de integração | **Média** |
-| As tabelas e colunas descritas existem | Projeto de integração | **Média** |
-| As regras de negócio (RN01–RN12) são as oficiais | Inferência a partir de SQL + regulamento | **Média** |
-| O módulo de estágios tem as rotas listadas | Suíte de testes pública | **Média** |
-| O módulo de atividades complementares segue o fluxo descrito | Projeto público + notícia | **Média** |
-| Há endpoints REST com JWT | Projeto de integração | **Média** |
-| Os riscos de segurança valem para o sistema oficial | Achados no projeto de integração | **Baixa** (indicativo) |
-| A arquitetura interna exata do oficial | Não inspecionada | **Baixa** |
+| O Cajuí é o sistema acadêmico oficial do IFNMG | Portal + regulamento | **Alta** |
+| Usa PHP + Yii2 | Cabeçalhos e assets | **Alta** |
+| Front-end Bootstrap 4 + AdminLTE 3 | Assets versionados | **Alta** |
+| Login via Gov.br | Notícia 2023 + rota | **Alta** |
+| Schemas `basico` e `graduacao` | Projeto de integração | **Média** |
+| Tabelas e colunas descritas | Projeto de integração | **Média** |
+| Regras RN01–RN08 | SQL + regulamento | **Média** |
+| Rotas do SGE | Suíte de testes pública | **Média** |
+| Fluxo do SGAC | Projeto público + notícia | **Média** |
+| Endpoints REST com JWT | Projeto de integração | **Média** |
+| Riscos SEC-01–SEC-05 no oficial | Projeto de integração | **Baixa** (indicativo) |
+| Arquitetura interna exata do oficial | Não inspecionada | **Baixa** |
 
-### 12.3 Limitações declaradas
+### 11.3 Limitações
 
-- **O código-fonte oficial não foi inspecionado.** Não há acesso público a ele.
-- **O banco oficial não foi acessado.** A estrutura descrita vem de um projeto de integração de terceiros.
-- **Não houve teste autenticado** no sistema oficial. Nenhuma credencial foi usada ou obtida.
-- **Capturas de tela** limitam-se às páginas públicas (login, recuperação e alteração de senha).
-- **Nomes exatos de tabelas/colunas** podem divergir do oficial.
-- **Regras de cálculo** podem variar por curso, campus ou período.
-- **A arquitetura de deployment** (containers, filas, cache) não pôde ser confirmada.
-- **Este documento não substitui** a documentação oficial nem o regulamento.
+- O código-fonte oficial não foi inspecionado.
+- O banco oficial não foi acessado.
+- Não houve teste autenticado no ambiente oficial.
+- As capturas limitam-se às páginas públicas.
+- Nomes de tabelas/colunas podem divergir do oficial.
+- Regras de cálculo podem variar por curso, campus ou período.
+- A topologia de implantação não pôde ser confirmada.
+- Este documento não substitui a documentação oficial nem o regulamento.
 
-> ⚖️ **Ética:** nenhuma tentativa de invasão, burla de autenticação, extração de dados pessoais ou engenharia social foi realizada. Todo o material é público ou foi inferido de repositórios abertos.
+> [!NOTE]
+> Nenhuma tentativa de invasão, burla de autenticação, extração de dados pessoais ou engenharia social foi realizada. Todo o material é público ou inferido de repositórios abertos.
 
----
+### 11.4 Versionamento
 
-## 13. Como acessar e executar
-
-### 13.1 Acessar o sistema oficial
-
-1. Abra <https://cajui.ifnmg.edu.br/>.
-2. Informe usuário e senha **ou** use **Entrar com Gov.br**.
-3. Em caso de esquecimento, use **Recuperar senha**.
-4. Alunos e servidores devem procurar a coordenação/TI em caso de bloqueio.
-
-### 13.2 Executar o projeto de integração (referência)
-
-> Requisitos: **Java 8**, **Maven**, **PostgreSQL**.
-
-```bash
-# 1) Clonar
-git clone https://github.com/gustavoacinfo/cajuiapp-back.git
-cd cajuiapp-back
-
-# 2) Criar o banco e os schemas
-psql -U postgres -c "CREATE DATABASE cajui;"
-psql -U postgres -d cajui -c "CREATE SCHEMA basico; CREATE SCHEMA graduacao;"
-
-# 3) Configurar credenciais (NÃO commitar segredos)
-# edite src/main/resources/application.properties ou use variáveis de ambiente
-
-# 4) Build e execução
-./mvnw spring-boot:run
-```
-
-> O projeto é de terceiros e exige adaptação ao seu ambiente. Use apenas para estudo.
-
-### 13.3 Executar a suíte de testes do SGE (referência)
-
-> Requisitos: **PHP ≥ 8.1**, **Composer**, **ChromeDriver/Selenium** (opcional).
-
-```bash
-git clone https://github.com/matheus-sl2/sge-cajui-e2e-testes.git
-cd sge-cajui-e2e-testes
-composer install
-cp .env.example .env
-# ajuste TEST_BASE_URL e credenciais de teste
-vendor/bin/codecept run
-```
-
-### 13.4 Executar o módulo SGAC (referência)
-
-> Requisitos: **PHP ≥ 7.4/8.x**, **Composer**, **Yii2**, **MySQL/PostgreSQL**.
-
-```bash
-git clone https://github.com/peulearning/module-cajui-SGAC.git
-cd module-cajui-SGAC
-composer install
-php yii migrate
-php yii serve
-```
-
----
-
-## 14. Roadmap de melhorias
-
-| Prioridade | Melhoria | Impacto |
+| Versão | Data | Mudança |
 |---|---|---|
-| 🔴 Alta | Documentação técnica oficial e pública (arquitetura, APIs, modelo de dados) | Reduz dependência de conhecimento tácito |
-| 🔴 Alta | Remover segredos do código e padronizar gestão de credenciais | Segurança |
-| 🔴 Alta | RBAC server-side em todas as rotas | Segurança |
-| 🟠 Média | API pública versionada com OpenAPI/Swagger | Integrações |
-| 🟠 Média | Auditoria completa de notas e matrículas | Governança |
-| 🟠 Média | Painel de indicadores acadêmicos | Gestão |
-| 🟡 Baixa | Modularização de estágio/SGAC/requerimentos | Manutenibilidade |
-| 🟡 Baixa | Acessibilidade (WCAG) e responsividade | Inclusão |
-| 🟡 Baixa | Testes automatizados ampliados | Qualidade |
+| `1.0.0` | 2026-12-03 | Versão inicial da documentação técnica |
+
+Política sugerida: **SemVer** (`MAJOR.MINOR.PATCH`), com registro de mudanças a cada revisão relevante de arquitetura, dados ou API.
 
 ---
 
-## 15. Perguntas frequentes
-
-<details>
-<summary><b>O Cajuí é open source?</b></summary>
-
-Não há repositório público oficial do código do Cajuí. O que existe são projetos de integração e módulos de terceiros, usados aqui como evidência.
-</details>
-
-<details>
-<summary><b>Este documento é oficial?</b></summary>
-
-Não. É um trabalho acadêmico da disciplina de Engenharia de Software, produzido com base em evidências públicas. A documentação oficial é de responsabilidade do IFNMG.
-</details>
-
-<details>
-<summary><b>Por que usar um projeto de terceiros como fonte?</b></summary>
-
-Porque o código oficial não é público. O projeto de integração revela a estrutura de dados e regras compatíveis com o regulamento. A confiança é declarada como "média" na matriz de evidências.
-</details>
-
-<details>
-<summary><b>Os dados de banco descritos são os oficiais?</b></summary>
-
-Não necessariamente. São inferidos de um projeto público. Podem existir diferenças de nomes, tipos e regras.
-</details>
-
-<details>
-<summary><b>Como o Cajuí autentica?</b></summary>
-
-Por senha própria (com CSRF e sessão) e, desde 2023, também por **Gov.br**. O projeto de integração usa JWT para a API.
-</details>
-
-<details>
-<summary><b>O que é o SGE e o SGAC?</b></summary>
-
-**SGE** é o módulo de **Gestão de Estágios**. **SGAC** é o módulo de **Atividades Complementares**. Ambos aparecem em projetos públicos e no regulamento.
-</details>
-
-<details>
-<summary><b>Posso usar este conteúdo?</b></summary>
-
-Sim, sob a licença **CC BY-SA 4.0**, mantendo a atribuição à equipe e compartilhando derivados sob a mesma licença.
-</details>
-
----
-
-## 16. Referências
+## 12. Referências
 
 ### Documentos oficiais
 
-- **IFNMG. Resolução CONSUP nº 211, de 28/12/2021** — Regulamento do Sistema Acadêmico Cajuí. Disponível em: <https://documento.ifnmg.edu.br/action.php?kt_path_info=ktcore.actions.document.view&fDocumentId=76529>
-- **IFNMG. Portal — Sistema Acadêmico Cajuí.** <https://www.ifnmg.edu.br/ensino/26-portal/ensino/38374-sistema-academico-cajui>
-- **IFNMG. Vídeos institucionais sobre o Cajuí.** <https://ifnmg.edu.br/noticias-ara/noticias-2010/26-portal/ensino/38375-videos-institucionais-sobre-a-utilizacao-do-sistema-academico-cajui>
+1. **IFNMG. Resolução CONSUP nº 211, de 28/12/2021** — Regulamento do Sistema Acadêmico Cajuí. <https://documento.ifnmg.edu.br/action.php?kt_path_info=ktcore.actions.document.view&fDocumentId=76529>
+2. **IFNMG. Portal — Sistema Acadêmico Cajuí.** <https://www.ifnmg.edu.br/ensino/26-portal/ensino/38374-sistema-academico-cajui>
+3. **IFNMG. Vídeos institucionais sobre o Cajuí.** <https://ifnmg.edu.br/noticias-ara/noticias-2010/26-portal/ensino/38375-videos-institucionais-sobre-a-utilizacao-do-sistema-academico-cajui>
 
 ### Notícias institucionais
 
-- **Gov.br integrado ao Cajuí (2023).** <https://www.ifnmg.edu.br/mais-noticias-portal/646-portal-noticias-2023/31531-atualizacao-do-sistema-academico-cajui-permite-autenticacao-de-usuarios-com-login-unico-do-gov-br>
-- **Solicitações online pelo Cajuí (2021).** <https://www.ifnmg.edu.br/mais-noticias-portal/591-portal-noticias-2021/26573-estudantes-do-ifnmg-poderao-fazer-diversas-solicitacoes-pelo-sistema-academico-cajui-funcionalidade-ja-comecou-a-ser-testada-no-campus-salinas>
-- **Alteração da senha de acesso ao Cajuí (2019).** <https://www.ifnmg.edu.br/noticias-sal/noticias-2019/20949-comunicado-alteracao-da-senha-de-acesso-ao-cajui>
+4. **Gov.br integrado ao Cajuí (2023).** <https://www.ifnmg.edu.br/mais-noticias-portal/646-portal-noticias-2023/31531-atualizacao-do-sistema-academico-cajui-permite-autenticacao-de-usuarios-com-login-unico-do-gov-br>
+5. **Solicitações online pelo Cajuí (2021).** <https://www.ifnmg.edu.br/mais-noticias-portal/591-portal-noticias-2021/26573-estudantes-do-ifnmg-poderao-fazer-diversas-solicitacoes-pelo-sistema-academico-cajui-funcionalidade-ja-comecou-a-ser-testada-no-campus-salinas>
+6. **Alteração da senha de acesso ao Cajuí (2019).** <https://www.ifnmg.edu.br/noticias-sal/noticias-2019/20949-comunicado-alteracao-da-senha-de-acesso-ao-cajui>
 
-### Projetos públicos inspecionados
+### Projetos públicos
 
-- **cajuiapp-back** — API Java/Spring de integração. <https://github.com/gustavoacinfo/cajuiapp-back>
-- **sge-cajui-e2e-testes** — suíte Codeception do módulo de estágios. <https://github.com/matheus-sl2/sge-cajui-e2e-testes>
-- **module-cajui-SGAC** — módulo Yii2 de atividades complementares. <https://github.com/peulearning/module-cajui-SGAC>
+7. **cajuiapp-back** — API Java/Spring de integração. <https://github.com/gustavoacinfo/cajuiapp-back>
+8. **sge-cajui-e2e-testes** — suíte Codeception do módulo de estágios. <https://github.com/matheus-sl2/sge-cajui-e2e-testes>
+9. **module-cajui-SGAC** — módulo Yii2 de atividades complementares. <https://github.com/peulearning/module-cajui-SGAC>
 
 ### Tecnologias
 
-- **Yii2 Framework** — <https://www.yiiframework.com/>
-- **Mermaid** — <https://mermaid.js.org/>
-- **PostgreSQL** — <https://www.postgresql.org/>
-- **Spring Boot** — <https://spring.io/projects/spring-boot>
-- **Gov.br** — <https://www.gov.br/governodigital/pt-br/identidade>
+10. Yii2 — <https://www.yiiframework.com/>
+11. Mermaid — <https://mermaid.js.org/>
+12. PostgreSQL — <https://www.postgresql.org/>
+13. Spring Boot — <https://spring.io/projects/spring-boot>
+14. Gov.br — <https://www.gov.br/governodigital/pt-br/identidade>
 
 ---
 
-## 17. Licença e créditos
+## 13. Autoria e licença
+
+### Autoria
+
+| Campo | Informação |
+|---|---|
+| **Integrantes** | Camilly Vitória, Eleissa Oliveira, Guilherme Guedes, Lucas Rafael, João Eduardo |
+| **Curso** | Sistemas de Informação — Campus Januária — 4º período |
+| **Disciplina** | Engenharia de Software |
+| **Professor** | João Pedro Santos Rodrigues |
+| **Sistema documentado** | Cajuí — IFNMG (mantido pela DGTI) |
+
+A autoria **desta documentação** pertence aos integrantes listados. A autoria **do sistema Cajuí** pertence à equipe de TI do IFNMG. Documentar não implica reivindicar a propriedade do software.
+
+### Como citar
+
+```text
+VITÓRIA, Camilly; OLIVEIRA, Eleissa; GUEDES, Guilherme; RAFAEL, Lucas; EDUARDO, João.
+Cajuí — Documentação Técnica do Sistema Acadêmico do IFNMG. Versão 1.0.0. 2026.
+Disponível em: https://github.com/guilhermegcastro/ES-documentacao-cajui-trabalho
+```
 
 ### Licença
 
-Este documento está licenciado sob **Creative Commons Atribuição-CompartilhaIgual 4.0 Internacional (CC BY-SA 4.0)**.
+Este documento está licenciado sob **Creative Commons Atribuição-CompartilhaIgual 4.0 Internacional (CC BY-SA 4.0)**. O texto integral está em [`LICENSE`](LICENSE) e em <https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br>.
 
-Você pode **compartilhar** e **adaptar** o material para qualquer fim, desde que:
-
-- dê **atribuição** à equipe autora;
-- distribua as adaptações sob a **mesma licença**.
-
-O texto integral está em [`LICENSE`](LICENSE) e em <https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br>.
-
-### Créditos
-
-| Papel | Responsável |
-|---|---|
-| **Autoria desta documentação** | Camilly Vitória, Eleissa Oliveira, Guilherme Guedes, Lucas Rafael, João Eduardo |
-| **Orientação** | Prof. João Pedro Santos Rodrigues |
-| **Curso** | Sistemas de Informação — Campus Januária — 4º período |
-| **Disciplina** | Engenharia de Software |
-| **Sistema documentado** | Cajuí — IFNMG (equipe de TI/DGTI) |
-| **Logos** | IFNMG e Cajuí (reproduzidos para fins acadêmicos) |
-
-### Agradecimentos
-
-À equipe de TI do IFNMG pelo desenvolvimento e manutenção do Cajuí, e aos autores dos projetos públicos que tornaram esta análise possível.
+Logotipos e marcas do IFNMG e do Cajuí pertencem aos seus titulares e são utilizados apenas para identificação do objeto documentado.
 
 ---
 
 <div align="center">
 
-**🌿 Documentação produzida para a disciplina de Engenharia de Software — IFNMG Campus Januária**
+**Cajuí · Documentação Técnica · v1.0.0**
 
-`Cajuí · Yii2 · PHP 8.2 · PostgreSQL · Mermaid`
+`Yii2 · PHP 8.2 · PostgreSQL · Apache · REST/JWT · Gov.br`
 
 </div>
