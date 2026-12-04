@@ -1,0 +1,37 @@
+sequenceDiagram
+    autonumber
+    actor U as Usuário
+    participant N as Navegador
+    participant A as Apache + PHP (Yii2)
+    participant S as Sessão / Banco
+    participant G as Gov.br (opcional)
+
+    U->>N: Acessa /cajui/login
+    N->>A: GET /cajui/login
+    A->>S: Cria sessão e token CSRF
+    A-->>N: HTML do formulário + cookie _csrf
+    N-->>U: Exibe tela de login
+
+    alt Login com senha Cajuí
+        U->>N: Informa usuário e senha
+        N->>A: POST /cajui/login (com _csrf)
+        A->>A: Valida CSRF
+        A->>S: Consulta usuário e verifica hash
+        alt Credenciais válidas
+            A->>S: Registra sessão autenticada
+            A-->>N: Redireciona para o painel
+        else Credenciais inválidas
+            A-->>N: Mensagem de erro
+        end
+    else Login com Gov.br
+        U->>N: Clica em "Entrar com Gov.br"
+        N->>A: GET /cajui/login-govbr
+        A->>G: Redireciona para autorização
+        G-->>A: Retorna código e dados do cidadão
+        A->>S: Localiza ou vincula usuário
+        A->>S: Registra sessão autenticada
+        A-->>N: Redireciona para o painel
+    end
+
+    A-->>N: Aplica RBAC conforme perfil
+    N-->>U: Exibe apenas funcionalidades permitidas

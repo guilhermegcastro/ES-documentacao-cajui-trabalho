@@ -1,0 +1,18 @@
+flowchart TD
+    A["Aluno consulta estágios"] --> B["Cadastra empresa e responsável legal"]
+    B --> C["Firma convênio com a instituição"]
+    C --> D["Seleciona supervisor na empresa"]
+    D --> E["Cria novo estágio"]
+    E --> F["Anexa plano, seguro e documentação"]
+    F --> G{"Coordenação valida?"}
+    G -->|Não| H["Devolve com pendências"]
+    H --> F
+    G -->|Sim| I["Estágio autorizado"]
+    I --> J["Aluno realiza o estágio"]
+    J --> K["Supervisor e orientador acompanham"]
+    K --> L["Registro de atividades e frequência"]
+    L --> M{"Relatório final entregue?"}
+    M -->|Não| L
+    M -->|Sim| N["Assinaturas da empresa"]
+    N --> O["Registro acadêmico valida"]
+    O --> P["Estágio concluído e registrado no histórico"]

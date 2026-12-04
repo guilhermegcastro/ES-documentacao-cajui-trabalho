@@ -1,0 +1,39 @@
+flowchart LR
+    Aluno(["Aluno"])
+    Professor(["Professor"])
+    Coordenacao(["Coordenação de Curso"])
+    Secretaria(["Secretaria / Registro"])
+    ProReitoria(["Pró-Reitoria / DGTI"])
+    Empresa(["Empresa / Supervisor"])
+
+    subgraph UC["Casos de uso do Cajuí"]
+        U1["Autenticar (senha ou Gov.br)"]
+        U2["Consultar notas, faltas e histórico"]
+        U3["Realizar matrícula e ajustes"]
+        U4["Solicitar declarações e requerimentos"]
+        U5["Registrar atividades complementares"]
+        U6["Lançar notas e frequência"]
+        U7["Fechar e reabrir diário"]
+        U8["Gerenciar oferta e turmas"]
+        U9["Validar estágio e convênios"]
+        U10["Gerenciar usuários, perfis e permissões"]
+        U11["Emitir relatórios e indicadores"]
+    end
+
+    Aluno --> U1
+    Aluno --> U2
+    Aluno --> U3
+    Aluno --> U4
+    Aluno --> U5
+    Professor --> U1
+    Professor --> U6
+    Professor --> U7
+    Coordenacao --> U8
+    Coordenacao --> U9
+    Coordenacao --> U11
+    Secretaria --> U3
+    Secretaria --> U9
+    Secretaria --> U11
+    ProReitoria --> U10
+    ProReitoria --> U11
+    Empresa --> U9

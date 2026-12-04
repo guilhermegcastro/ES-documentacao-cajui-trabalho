@@ -1,0 +1,17 @@
+stateDiagram-v2
+    [*] --> PreMatricula: Inscrição / processo seletivo
+    PreMatricula --> Matriculado: Confirmação de matrícula
+    Matriculado --> Trancado: Trancamento
+    Trancado --> Matriculado: Reativação
+    Matriculado --> Aprovado: Média e frequência mínimas
+    Matriculado --> Recuperacao: Nota libera recuperação
+    Recuperacao --> Aprovado: Nota da recuperação suficiente
+    Recuperacao --> Reprovado: Nota insuficiente
+    Matriculado --> Reprovado: Frequência abaixo do mínimo
+    Matriculado --> Desistente: Abandono / não comparecimento
+    Matriculado --> Transferido: Transferência
+    Aprovado --> Concluido: Integralização do curso
+    Reprovado --> Matriculado: Nova oferta / dependência
+    Concluido --> [*]
+    Desistente --> [*]
+    Transferido --> [*]

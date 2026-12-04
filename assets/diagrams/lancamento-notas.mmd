@@ -1,0 +1,30 @@
+sequenceDiagram
+    autonumber
+    actor P as Professor
+    participant UI as Diário (Yii2)
+    participant API as Camada de Aplicação
+    participant DB as PostgreSQL (graduacao)
+    participant AL as Aluno
+
+    P->>UI: Abre oferta/turma do período
+    UI->>DB: Consulta avaliações e matrículas
+    DB-->>UI: Lista de alunos e avaliações
+    P->>UI: Informa notas e presenças
+    UI->>API: Envia formulário (com CSRF)
+    API->>API: Valida período aberto e vínculo do professor
+    API->>DB: Grava nota_avaliacao e falta
+    DB-->>API: Confirmação
+
+    P->>UI: Solicita fechamento do diário
+    API->>DB: Lê nota_minima, frequencia_minima e nota_libera_recuperacao
+    API->>API: Calcula média, frequência e situação
+    alt Média abaixo do mínimo e recuperação permitida
+        API->>DB: Marca aluno para recuperação
+    else Aprovado por média e frequência
+        API->>DB: Atualiza matrícula para APROVADO
+    else Reprovado por falta ou nota
+        API->>DB: Atualiza matrícula para REPROVADO
+    end
+    API->>DB: Fecha diário (fechado = true)
+    DB-->>AL: Notas e situação ficam disponíveis
+    UI-->>P: Confirma fechamento e pendências

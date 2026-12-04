@@ -1,0 +1,16 @@
+flowchart TD
+    A["Aluno acessa Atividades Complementares"] --> B["Seleciona a atividade realizada"]
+    B --> C["Informa carga horária e período"]
+    C --> D["Anexa certificado ou comprovante"]
+    D --> E["Envia solicitação"]
+    E --> F{"Validação automática?"}
+    F -->|Compatível| G["Crédito deferido"]
+    F -->|Inconsistente| H["Análise manual da coordenação"]
+    H --> I{"Coordenador aprova?"}
+    I -->|Sim| G
+    I -->|Não| J["Solicitação indeferida com justificativa"]
+    G --> K["Soma no total do aluno"]
+    K --> L{"Atingiu o mínimo exigido?"}
+    L -->|Não| A
+    L -->|Sim| M["Requisito cumprido"]
+    J --> A

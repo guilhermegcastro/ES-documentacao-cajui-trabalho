@@ -1,0 +1,45 @@
+flowchart TB
+    subgraph Clientes["Clientes"]
+        Browser["Navegador Web<br/>Bootstrap 4 + AdminLTE 3"]
+        Mobile["Cajuí Mobile<br/>(Android / iOS)"]
+        GovBr["Gov.br<br/>(Login Único)"]
+    end
+
+    subgraph Borda["Borda / Publicação"]
+        Apache["Apache 2.4.41 (Ubuntu)<br/>mod_rewrite + HTTPS"]
+    end
+
+    subgraph Aplicacao["Aplicação Cajuí (monólito modular)"]
+        Yii["Yii2 / PHP 8.2<br/>Controllers + Views + Widgets"]
+        Auth["Autenticação e Sessão<br/>CSRF, RBAC, Gov.br"]
+        Modulos["Módulos de Negócio<br/>Matrícula • Diário • Estágio • SGAC"]
+        Rest["API REST<br/>JSON"]
+        Jobs["Tarefas e Notificações<br/>e-mail / relatórios"]
+    end
+
+    subgraph Dados["Persistência"]
+        PG[("PostgreSQL<br/>schemas: basico, graduacao")]
+        Files[("Armazenamento de Arquivos<br/>documentos e anexos")]
+    end
+
+    subgraph Servicos["Serviços Institucionais"]
+        Mail["Servidor de E-mail"]
+        Gov["API Gov.br"]
+        SUAP["Sistemas externos<br/>(integrações)"]
+    end
+
+    Browser --> Apache
+    Mobile --> Apache
+    GovBr --> Auth
+    Apache --> Yii
+    Yii --> Auth
+    Yii --> Modulos
+    Yii --> Rest
+    Modulos --> Jobs
+    Auth --> PG
+    Modulos --> PG
+    Rest --> PG
+    Jobs --> Mail
+    Modulos --> Files
+    Auth --> Gov
+    Rest --> SUAP

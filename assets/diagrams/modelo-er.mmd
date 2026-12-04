@@ -1,0 +1,100 @@
+erDiagram
+    PESSOA ||--o| ALUNO : "é"
+    PESSOA ||--o| PROFESSOR : "é"
+    PESSOA }o--|| UNIDADE : "lotado em"
+    PESSOA }o--|| CIDADE : "naturalidade"
+    CIDADE }o--|| ESTADO : "pertence"
+    USUARIO ||--|| PESSOA : "autentica"
+
+    CURSO ||--o{ CURRICULO : "possui"
+    CURSO ||--o{ OCORRENCIA_CURSO : "oferta"
+    CURRICULO ||--o{ DISCIPLINA : "contém"
+    OCORRENCIA_CURSO ||--o{ PERIODO_LETIVO : "organiza"
+    PERIODO_LETIVO ||--o{ OFERTA : "abre"
+    CURRICULO ||--o{ OFERTA : "origina"
+    OFERTA }o--|| TURMA : "agrupa"
+    OFERTA ||--o{ PROFESSOR_OFERTA : "tem docentes"
+    PROFESSOR ||--o{ PROFESSOR_OFERTA : "leciona"
+    CONTRATO ||--o{ MATRICULA : "gera"
+    ALUNO ||--o{ CONTRATO : "assina"
+    OFERTA ||--o{ MATRICULA : "recebe"
+    MATRICULA ||--o{ AVALIACAO : "avalia"
+    AVALIACAO ||--o{ NOTA_AVALIACAO : "compõe"
+    MATRICULA ||--o{ NOTA_AVALIACAO : "obtém"
+    MATRICULA ||--o{ FALTA : "registra"
+    MATRICULA ||--o| RECUPERACAO : "realiza"
+    OFERTA ||--o{ REGISTRO : "diário"
+
+    USUARIO {
+        int id PK
+        string username
+        string auth_key
+        boolean status
+    }
+    PESSOA {
+        int id PK
+        string nome
+        string nome_social
+        string email
+        string cpf
+    }
+    ALUNO {
+        int id PK
+        int pessoa_id FK
+        string matricula
+    }
+    PROFESSOR {
+        int id PK
+        int pessoa_id FK
+        string siape
+    }
+    CURSO {
+        int id PK
+        string nome
+        string modalidade
+    }
+    DISCIPLINA {
+        int id PK
+        string nome
+        int carga_horaria
+    }
+    OFERTA {
+        int id PK
+        int periodo_letivo_id FK
+        int curriculo_id FK
+        int turma_id FK
+        int vaga
+        boolean fechado
+    }
+    MATRICULA {
+        int id PK
+        int oferta_id FK
+        int contrato_id FK
+        string estado_matricula
+        string tipo_matricula
+        int frequencia
+        int nota_final
+    }
+    AVALIACAO {
+        int id PK
+        int oferta_id FK
+        string descricao
+        int max_pontos
+    }
+    NOTA_AVALIACAO {
+        int id PK
+        int avaliacao_id FK
+        int matricula_id FK
+        int nota
+    }
+    FALTA {
+        int id PK
+        int matricula_id FK
+        int registro_id FK
+        boolean presenca
+    }
+    RECUPERACAO {
+        int id PK
+        int matricula_id FK
+        int nota
+    }
